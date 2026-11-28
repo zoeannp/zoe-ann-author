@@ -1,0 +1,19 @@
+export function renderHero(books) {
+    const hero = document.getElementById("featured-book");
+
+    if (!hero) return;
+
+    const featuredBook = books.find(
+        book => book.featured === true
+    );
+
+    if (!featuredBook) {
+        hero.hidden = true;
+        return;
+    }
+
+    const title = document.createElement("h1");
+    title.textContent = featuredBook.title;
+
+    hero.replaceChildren(title);
+}
