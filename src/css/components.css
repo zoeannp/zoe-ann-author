@@ -247,3 +247,32 @@
 .book-card-author {
     font-size: 14px;
 }
+
+
+/* Catalogue Page */
+.book-catalogue {
+    padding: 60px 0;
+}
+
+.book-catalogue h1 {
+    color: var(--color-primary);
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+    .book-catalogue {
+        padding: 30px 0;
+    }
+
+    .book-catalogue h1 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .book-catalogue .book-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 30px;
+    }
+}
