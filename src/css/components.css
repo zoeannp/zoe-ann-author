@@ -145,3 +145,68 @@
         align-items: center;
     }
 }
+
+/* Book Details Page */
+.book-details {
+    padding: 60px 0;
+}
+
+.book-details-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+    gap: 60px;
+}
+
+.book-details-cover {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+}
+
+.book-details-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.book-details-content h1 {
+    font-size: 3rem;
+    color: var(--color-primary)
+}
+
+.book-description {
+    line-height: 1.8;
+}
+
+.book-description p {
+    margin-bottom: 16px;
+}
+
+.book-description p:last-child {
+    margin-bottom: 0;
+}
+
+.book-details-content {
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .book-details {
+        padding: 30px 0;
+    }
+
+    .book-details-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .book-details-cover {
+        margin: 0 auto;
+    }
+
+    .book-details-content h1 {
+        font-size: 2rem;
+    }
+}
