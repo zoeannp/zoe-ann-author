@@ -76,3 +76,40 @@
     font-size: 12px;
     text-align: right;
 }
+
+/* Hero */
+.hero {
+    padding: 60px 0;
+    background-color: var(--color-background);
+}
+
+.hero-cover {
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-container h1 {
+    font-size: 3rem;
+    color: var(--color-primary)
+}
+
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-container h1 {
+        font-size: 2rem;
+    }
+}

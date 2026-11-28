@@ -20,5 +20,10 @@ export function renderHero(books) {
     const title = document.createElement("h1");
     title.textContent = featuredBook.title;
 
-    hero.replaceChildren(title);
+    const container = document.createElement("div");
+    container.className = "container hero-container";
+
+    container.append(cover, title);
+
+    hero.replaceChildren(container);
 }
