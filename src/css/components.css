@@ -210,3 +210,40 @@
         font-size: 2rem;
     }
 }
+
+/* Book Catalogue */
+
+.book-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+}
+
+.book-card {
+    text-align: center;
+}
+
+.book-card-cover {
+    width: 100%;
+    max-width: 250px;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    border-radius: var(--border-radius);
+    transition: transform 0.2s ease;
+}
+
+.book-card:hover .book-card-cover {
+    transform: translateY(-5px);
+}
+
+.book-card h2 {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.book-card-author {
+    font-size: 14px;
+}
