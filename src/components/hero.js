@@ -20,10 +20,19 @@ export function renderHero(books) {
     const title = document.createElement("h1");
     title.textContent = featuredBook.title;
 
+    const button = document.createElement("a");
+    button.href = `/book.html?slug=${encodeURIComponent(featuredBook.slug)}`;
+    button.textContent = "Discover the Book";
+    button.className = "btn btn-primary";
+
+    const content = document.createElement("div");
+    content.className = "hero-content";
+    content.append(title, button);
+
     const container = document.createElement("div");
     container.className = "container hero-container";
 
-    container.append(cover, title);
+    container.append(cover, content);
 
     hero.replaceChildren(container);
 }
