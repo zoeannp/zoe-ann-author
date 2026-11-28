@@ -327,3 +327,55 @@
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
     }
 }
+
+
+/* Public pages and homepage */
+.public-section { padding: 60px 0; }
+.section-title, .public-copy h1, .public-copy h2 {
+    color: var(--color-primary);
+    font-size: 2.5rem;
+}
+.section-title { text-align: center; margin-bottom: 35px; }
+.section-action { text-align: center; margin-top: 35px; }
+.home-books { border-block: 1px solid var(--color-border); }
+.author-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 50px;
+    align-items: center;
+}
+.author-photo {
+    width: 100%;
+    max-width: 300px;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+}
+.public-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.contact-copy { max-width: 760px; }
+.hero-label { color: var(--color-primary); text-transform: uppercase; letter-spacing: .12em; font-weight: bold; font-size: .85rem; }
+.hero-teaser { max-width: 60ch; }
+.nav-toggle {
+    display: none;
+    background: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: 8px 14px;
+    font: inherit;
+    cursor: pointer;
+}
+.nav-links a[aria-current="page"] { color: var(--color-primary); text-decoration: underline; text-underline-offset: 5px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+.site-footer a:focus-visible { outline-color: var(--color-white); }
+@media (max-width: 768px) {
+    .nav-container { flex-wrap: wrap; gap: 15px; }
+    .nav-toggle { display: block; }
+    .nav-links { display: none; width: 100%; flex-direction: column; gap: 12px; }
+    .nav-links.is-open { display: flex; }
+    .public-section { padding: 35px 0; }
+    .section-title, .public-copy h1, .public-copy h2 { font-size: 2rem; }
+    .author-layout { grid-template-columns: 1fr; gap: 25px; }
+    .author-photo { margin-inline: auto; }
+    .home-books .book-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 25px; }
+    .footer-copyright { text-align: left; }
+}
