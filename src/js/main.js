@@ -10,4 +10,4 @@ renderFooter();
 
 getPublishedBooks()
     .then(books => console.log("Published books:", books))
-    .catch(error => console.error("Firestone error:", error));
+    .catch(error => console.error("Firebase error:", error));
