@@ -4,7 +4,7 @@ import "../css/components.css";
 import { renderNavbar } from "../components/navbar.js";
 import { renderFooter } from "../components/footer.js";
 import { getPublishedBooks } from "../services/books.js";
-import { renderBookGrid } from "../components/book-grid.js";
+import { renderGroupedCatalogue } from "../components/grouped-catalogue.js";
 
 renderNavbar();
 renderFooter();
@@ -20,7 +20,7 @@ async function loadBooks() {
             return;
         }
 
-        renderBookGrid(books, catalogue);
+        renderGroupedCatalogue(books, catalogue);
     } catch (error) {
         console.error("Unable to load catalogue:", error);
         catalogue.textContent = "Unable to load books. Please try again later.";
