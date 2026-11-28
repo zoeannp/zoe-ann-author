@@ -1,3 +1,4 @@
+import { sitePath } from "../utils/paths.js";
 export function renderHero(books) {
     const hero = document.getElementById("featured-book");
 
@@ -13,7 +14,7 @@ export function renderHero(books) {
     }
 
     const cover = document.createElement("img");
-    cover.src = featuredBook.coverUrl;
+    cover.src = sitePath(featuredBook.coverUrl || "");
     cover.alt = `${featuredBook.title} book cover`;
     cover.className = "hero-cover";
 
@@ -21,7 +22,7 @@ export function renderHero(books) {
     title.textContent = featuredBook.title;
 
     const button = document.createElement("a");
-    button.href = `/book.html?slug=${encodeURIComponent(featuredBook.slug)}`;
+    button.href = `${sitePath("book.html")}?slug=${encodeURIComponent(featuredBook.slug)}`;
     button.textContent = "Discover the Book";
     button.className = "btn btn-primary";
 

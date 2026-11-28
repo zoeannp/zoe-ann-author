@@ -1,3 +1,4 @@
+import { sitePath } from "../utils/paths.js";
 export function renderFooter() {
     const footer = document.getElementById('footer');
 
@@ -14,10 +15,10 @@ export function renderFooter() {
                 </div>
         
         <div class="footer-links">
-            <a href="/">Home</a>
-            <a href="/books.html">Books</a>
-            <a href="/about.html">About</a>
-            <a href="/contact.html">Contact</a>
+            <a href="${sitePath('')}">Home</a>
+            <a href="${sitePath('books.html')}">Books</a>
+            <a href="${sitePath('about.html')}">About</a>
+            <a href="${sitePath('contact.html')}">Contact</a>
         </div>
 
         <div class="footer-copyright">

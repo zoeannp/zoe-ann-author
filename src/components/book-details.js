@@ -1,9 +1,10 @@
+import { sitePath } from "../utils/paths.js";
 export function renderBookDetails(book, section) {
     const container = document.createElement("div");
     container.className = "container book-details-container";
 
     const cover = document.createElement("img");
-    cover.src = book.coverUrl;
+    cover.src = sitePath(book.coverUrl || "");
     cover.alt = `${book.title} book cover`;
     cover.className = "book-details-cover hero-cover";
 

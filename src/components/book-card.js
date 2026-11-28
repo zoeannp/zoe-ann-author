@@ -1,3 +1,4 @@
+import { sitePath } from "../utils/paths.js";
 import { getSeriesNumber } from "../utils/group-books.js";
 
 export function createBookCard(book, { headingLevel = 2, showSeriesNumber = false } = {}) {
@@ -5,10 +6,10 @@ export function createBookCard(book, { headingLevel = 2, showSeriesNumber = fals
     card.className = "book-card";
 
     const link = document.createElement("a");
-    link.href = `/book.html?slug=${encodeURIComponent(book.slug)}`;
+    link.href = `${sitePath("book.html")}?slug=${encodeURIComponent(book.slug)}`;
 
     const cover = document.createElement("img");
-    cover.src = book.coverUrl;
+    cover.src = sitePath(book.coverUrl || "");
     cover.alt = `${book.title} book cover`;
     cover.className = "book-card-cover";
     cover.loading = "lazy";
