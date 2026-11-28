@@ -4,14 +4,15 @@ export function renderNavbar() {
     if (!navbar) return;
 
     navbar.innerHTML = `
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main navigation">
             <div class="container nav-container">
 
             <a href="/" class="nav-brand">
                 Zoe Ann
             </a>
 
-            <ul class="nav-links">
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav-links">Menu</button>
+            <ul class="nav-links" id="main-nav-links">
                 <li><a href="/">Home</a></li>
                 <li><a href="/books.html">Books</a></li>
                 <li><a href="/about.html">About</a></li>
@@ -20,5 +21,19 @@ export function renderNavbar() {
 
         </div>
         </nav>
-    `
+    `;
+    const toggle = navbar.querySelector(".nav-toggle");
+    const links = navbar.querySelector(".nav-links");
+    toggle.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(open));
+        links.classList.toggle("is-open", open);
+    });
+    const path = window.location.pathname;
+    for (const link of links.querySelectorAll("a")) {
+        const target = new URL(link.href).pathname;
+        if (target === path || (target === "/" && path === "/index.html")) {
+            link.setAttribute("aria-current", "page");
+        }
+    }
 }
