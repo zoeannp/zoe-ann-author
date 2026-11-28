@@ -26,11 +26,17 @@ body {
     font-size: 16px;
     line-height: 1.6;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     line-height: 1.2;
+}
+
+main {
+    flex: 1;
 }
 
 a {

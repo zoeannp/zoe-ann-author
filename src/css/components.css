@@ -1,3 +1,4 @@
+/* Navbar Styles */
 .navbar {
     background-color: var(--color-background);
     border-bottom: 1px solid var(--color-border);
@@ -31,4 +32,47 @@
 
 .nav-links a:hover {
     color: var(--color-primary);
+}
+
+/* Footer */
+
+.site-footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 40px 0;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-brand h2 {
+    font-size: 28px;
+}
+
+.footer-brand p {
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: var(--color-white);
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-copyright {
+    font-size: 12px;
+    text-align: right;
 }
