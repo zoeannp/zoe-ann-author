@@ -12,6 +12,11 @@ export function renderHero(books) {
         return;
     }
 
+    const cover = document.createElement("img");
+    cover.src = featuredBook.coverUrl;
+    cover.alt = `${featuredBook.title} book cover`;
+    cover.className = "hero-cover";
+
     const title = document.createElement("h1");
     title.textContent = featuredBook.title;
 
