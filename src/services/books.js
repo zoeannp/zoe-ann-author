@@ -22,3 +22,17 @@ export async function getPublishedBooks() {
         id: doc.id
     }));
 }
+
+export async function getPublishedBookBySlug(slug) {
+    const bookQuery = query(
+        booksRef,
+        where("published", "==", true),
+        where("slug", "==", slug)
+    );
+
+    const snapshot = await getDocs(bookQuery);
+    if (snapshot.empty) return null;
+
+    const doc = snapshot.docs[0];
+    return { ...doc.data(), id: doc.id };
+}
