@@ -238,7 +238,7 @@
     transform: translateY(-5px);
 }
 
-.book-card h2 {
+.book-card-title {
     font-size: 1.5rem;
     color: var(--color-primary);
     margin-bottom: 8px;
@@ -274,5 +274,56 @@
     .book-catalogue .book-grid {
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
         gap: 30px;
+    }
+}
+
+
+/* Grouped Catalogue */
+.catalogue-author + .catalogue-author {
+    margin-top: 60px;
+}
+
+.catalogue-author > h2 {
+    color: var(--color-primary);
+    font-size: 2rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+}
+
+.catalogue-group + .catalogue-group {
+    margin-top: 40px;
+}
+
+.catalogue-group > h3 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+}
+
+.book-catalogue .catalogue-group .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 250px));
+    justify-content: start;
+}
+
+.book-card-series-number {
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .catalogue-author + .catalogue-author {
+        margin-top: 40px;
+    }
+
+    .catalogue-author > h2 {
+        font-size: 1.75rem;
+    }
+
+    .book-catalogue .catalogue-group .book-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
     }
 }
