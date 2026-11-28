@@ -173,7 +173,7 @@
 
 .book-details-content h1 {
     font-size: 3rem;
-    color: var(--color-primary)
+    color: var(--color-primary);
 }
 
 .book-description {
@@ -188,7 +188,7 @@
     margin-bottom: 0;
 }
 
-.book-details-content {
+.book-details-content .btn {
     margin-top: 10px;
 }
 
