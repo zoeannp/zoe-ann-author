@@ -1,4 +1,5 @@
 import "../css/style.css";
+import {showSettings,clearSettings} from "./settings.js";
 import {showBusiness,clearBusiness,directTotal} from "./business.js";
 import {showFinance,clearFinance} from "./finance.js";
 import {showAnalytics,clearAnalytics} from "./analytics.js";
@@ -28,6 +29,7 @@ watchAuthState(async (user) => {
     clearAnalytics();
     clearFinance();
     clearBusiness();
+    clearSettings();
     document.getElementById("stat-direct").textContent = "—";
     if (editor.open) editor.close();
     pendingReport = null;
@@ -244,7 +246,10 @@ function renderReleases() {
 }
 async function showView() {
     if (!authorised) return;
-    const view = ["#bookshelf","#releases","#imports","#sales","#pages","#royalties","#payments","#statements","#inventory","#orders","#expenses","#customers"].includes(location.hash) ? location.hash.slice(1) : "dashboard";
+    const view = ["#bookshelf","#releases","#imports","#sales","#pages","#royalties","#payments","#statements","#inventory","#orders","#expenses","#customers","#website-settings","#account-settings"].includes(location.hash) ? location.hash.slice(1) : "dashboard";
+    const settings = ["website-settings","account-settings"].includes(view);
+    clearSettings();
+    document.getElementById("settings-view").hidden = !settings;
     const business = ["inventory","orders","expenses","customers"].includes(view);
     document.getElementById("business-view").hidden = !business;
     const finance = ["payments","statements"].includes(view);
@@ -256,14 +261,15 @@ async function showView() {
     dashboardView.hidden = view !== "dashboard";
     bookshelfView.hidden = view !== "bookshelf";
     releaseView.hidden = view !== "releases";
-    document.querySelector(".portal-header h2").textContent = {dashboard:"Dashboard",bookshelf:"Bookshelf",releases:"Upcoming Releases",imports:"Import Reports",sales:"Sales Analytics",pages:"Pages Read",royalties:"Royalties",payments:"Payments",statements:"Monthly Statements",inventory:"Inventory",orders:"Direct Orders",expenses:"Expenses",customers:"Customers"}[view];
-    for (const name of ["dashboard","bookshelf","releases","imports","sales","pages","royalties","payments","statements","inventory","orders","expenses","customers"]) {
+    document.querySelector(".portal-header h2").textContent = {dashboard:"Dashboard",bookshelf:"Bookshelf",releases:"Upcoming Releases",imports:"Import Reports",sales:"Sales Analytics",pages:"Pages Read",royalties:"Royalties",payments:"Payments",statements:"Monthly Statements",inventory:"Inventory",orders:"Direct Orders",expenses:"Expenses",customers:"Customers","website-settings":"Website Settings","account-settings":"Account Settings"}[view];
+    for (const name of ["dashboard","bookshelf","releases","imports","sales","pages","royalties","payments","statements","inventory","orders","expenses","customers","website-settings","account-settings"]) {
         const link = document.getElementById(name+"-nav");
         link.classList.toggle("active",name===view);
         if(name===view) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current");
     }
     const version = ++requestVersion;
     loaded = false;
+    if(settings){ await showSettings(view,()=>authorised && version===requestVersion); return; }
     if(business){ await showBusiness(view,()=>authorised && version===requestVersion); return; }
     if(finance){ await showFinance(view,()=>authorised && version===requestVersion); return; }
     if(analytics){ await showAnalytics(view,()=>authorised && version===requestVersion); return; }
