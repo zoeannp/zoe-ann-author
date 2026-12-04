@@ -4,7 +4,7 @@ import { getImportHistory, getReportSummary } from "../services/kdp.js";
 let generation=0;
 export function clearFinance(){generation++;document.getElementById("finance-view").replaceChildren();}
 function el(tag,text,parent){const n=document.createElement(tag);if(text!==null)n.textContent=text;parent.append(n);return n;}
-function table(root,headers,rows){const t=el("table",null,root);t.className="report-summary-table";const h=t.createTHead().insertRow();for(const v of headers)el("th",v,h);const b=t.createTBody();for(const row of rows){const r=b.insertRow();for(const v of row)el("td",String(v??""),r);}}
+function table(root,headers,rows){const t=el("table",null,root);t.className="report-summary-table";const h=t.createTHead().insertRow();for(const v of headers){const th=el("th",v,h);th.scope="col";}const b=t.createTBody();for(const row of rows){const r=b.insertRow();for(const v of row)el("td",String(v??""),r);}}
 function field(form,label,type,required=true){const l=el("label",label+" ",form);const i=el("input",null,l);i.type=type;i.required=required;return i;}
 export async function showFinance(view,active){
  clearFinance();const token=generation;const valid=()=>active()&&token===generation;

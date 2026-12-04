@@ -137,7 +137,7 @@
     margin-bottom: 24px;
 }
 
-.portal-brand h1 {
+.portal-brand-name {
     font-size: 1.8rem;
 }
 
@@ -210,7 +210,7 @@
     border-bottom: 1px solid var(--color-border);
 }
 
-.portal-header h2 {
+.portal-header h1 {
     font-size: 2.2rem;
     color: var(--color-primary);
     margin-bottom: 8px;
@@ -236,7 +236,7 @@
         padding: 20px;
     }
 
-    .portal-header h2 {
+    .portal-header h1 {
         font-size: 1.8rem;
     }
 }
@@ -280,6 +280,8 @@
     gap: 8px;
     margin-bottom: 16px;
 }
+.dashboard-section-heading h2,
+.dashboard-content h2,
 .dashboard-section-heading h3,
 .dashboard-content h3 {
     color: var(--color-primary);
@@ -303,7 +305,7 @@
     border: 1px solid var(--color-border);
     border-radius: 12px;
 }
-.dashboard-stat h4 {
+.dashboard-stat h3 {
     font-family: var(--font-body);
     font-size: 0.9rem;
     font-weight: 600;
@@ -459,9 +461,270 @@
 #report-performance { display:block; min-height:0; overflow-x:auto; }
 #dashboard-report,#analytics-view select { max-width:100%; padding:8px; border:1px solid var(--color-border); border-radius:6px; font:inherit; }
 #analytics-view { overflow-x:auto; }
-#analytics-view h3,#analytics-view h4 { margin:20px 0 12px; color:var(--color-primary); }
+#analytics-view h2,#analytics-view h3,#analytics-view h4 { margin:20px 0 12px; color:var(--color-primary); }
 #analytics-view p { margin:12px 0; }
 #analytics-view .report-summary-table { margin:16px 0; }
 .analytics-bar-row { display:grid; grid-template-columns:minmax(100px, 1fr) minmax(80px,3fr) minmax(45px,auto); gap:12px; align-items:center; padding:8px 0; font-size:.9rem; }
 .analytics-track { height:18px; border-radius:4px; background:#e5ded5; overflow:hidden; }
 .analytics-bar { height:100%; background:var(--color-primary); border-radius:4px; }
+
+
+/* Accessibility sweep */
+.skip-link {
+    position: fixed;
+    z-index: 1000;
+    top: 12px;
+    left: 16px;
+    transform: translateY(-180%);
+    padding: 10px 14px;
+    background: var(--color-white);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid #f2c66d;
+    outline-offset: 3px;
+}
+
+.portal-main :where(a, button, input, select, textarea, summary):focus-visible,
+.portal-login :where(a, button, input, select, textarea, summary):focus-visible {
+    outline-color: #1d5f74;
+}
+
+.portal-brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.portal-action,
+.portal-logout,
+.google-login-btn,
+#cancel-book {
+    min-height: 44px;
+}
+
+.editor-check input,
+input[type="checkbox"],
+input[type="radio"] {
+    min-width: 20px;
+    min-height: 20px;
+    accent-color: var(--color-primary);
+}
+
+.report-summary-table caption {
+    text-align: left;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* Readability pass: larger type and stronger hierarchy */
+.portal-body,
+.portal-login {
+    font-size: 18px;
+}
+
+.portal-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.portal-main {
+    line-height: 1.65;
+}
+
+.portal-brand-name {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.portal-brand > p:not(.portal-brand-name) {
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    opacity: .95;
+}
+
+.nav-group h2 {
+    font-size: .82rem;
+    font-weight: 800;
+    opacity: .9;
+}
+
+.nav-group a,
+.nav-group span {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 12px;
+}
+
+.nav-group a.active,
+.nav-group a[aria-current="page"] {
+    font-weight: 800;
+    background-color: rgba(255, 255, 255, .2);
+}
+
+.portal-header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+}
+
+.portal-header p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #514a44;
+}
+
+.dashboard-section-heading h2,
+.dashboard-content h2,
+#analytics-view h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.dashboard-stat h3,
+.bookshelf-card h4,
+#analytics-view h3,
+#analytics-view h4 {
+    font-weight: 800;
+}
+
+.dashboard-stat h3 {
+    font-size: 1rem;
+}
+
+.dashboard-stat-value {
+    font-size: 2.25rem;
+    font-weight: 800;
+}
+
+.dashboard-data-note,
+.dashboard-stat-note,
+.dashboard-panel-subtitle,
+.bookshelf-card p,
+#bookshelf-count,
+#bookshelf-status,
+#releases-status,
+#editor-status {
+    font-size: .98rem;
+    color: #514a44;
+}
+
+.dashboard-data-note,
+.bookshelf-state,
+#bookshelf-count {
+    font-weight: 700;
+}
+
+.dashboard-empty {
+    font-size: 1rem;
+    color: #514a44;
+}
+
+.bookshelf-controls label,
+.editor-fields label,
+#dashboard-view label,
+#imports-view label,
+#settings-view label,
+#business-view label,
+#finance-view label,
+#analytics-view label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #3f3934;
+}
+
+.bookshelf-controls input,
+.bookshelf-controls select,
+.editor-fields input:not([type="checkbox"]),
+.editor-fields textarea,
+#dashboard-report,
+#analytics-view select,
+#settings-view input,
+#settings-view select,
+#settings-view textarea,
+#business-view input,
+#business-view select,
+#business-view textarea,
+#finance-view input,
+#finance-view select {
+    font-size: 1rem;
+    min-height: 46px;
+}
+
+.portal-action,
+.portal-logout,
+.google-login-btn,
+#cancel-book {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.report-summary-table {
+    font-size: 1rem;
+}
+
+.report-summary-table th {
+    font-weight: 800;
+}
+
+.report-summary-table td {
+    color: #302b27;
+}
+
+.login-container {
+    max-width: 460px;
+}
+
+.login-brand h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.login-brand p {
+    font-size: .95rem;
+    font-weight: 700;
+    color: #514a44;
+}
+
+.login-card h2 {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.login-card p,
+#login-status,
+.back-link {
+    font-size: 1rem;
+    color: #514a44;
+}
+
+@media (max-width: 768px) {
+    .portal-body,
+    .portal-login {
+        font-size: 17px;
+    }
+
+    .portal-header h1 {
+        font-size: 2.1rem;
+    }
+}

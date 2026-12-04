@@ -135,6 +135,7 @@ function renderCatalogue() {
         const edit = document.createElement('button');
         edit.className = 'portal-action';
         edit.textContent = 'Edit book';
+        edit.setAttribute('aria-label','Edit book: '+(book.title||'Untitled'));
         edit.addEventListener('click', () => openEditor(book));
         details.append(title, author, series, state, edit);
         card.append(details);
@@ -235,6 +236,7 @@ function renderReleases() {
         const edit = document.createElement("button");
         edit.className = "portal-action";
         edit.textContent = "Edit release";
+        edit.setAttribute("aria-label","Edit release: "+(book.title||"Untitled"));
         edit.addEventListener("click", () => openEditor(book));
         details.append(title,date,edit);
         card.append(details);
@@ -261,12 +263,14 @@ async function showView() {
     dashboardView.hidden = view !== "dashboard";
     bookshelfView.hidden = view !== "bookshelf";
     releaseView.hidden = view !== "releases";
-    document.querySelector(".portal-header h2").textContent = {dashboard:"Dashboard",bookshelf:"Bookshelf",releases:"Upcoming Releases",imports:"Import Reports",sales:"Sales Analytics",pages:"Pages Read",royalties:"Royalties",payments:"Payments",statements:"Monthly Statements",inventory:"Inventory",orders:"Direct Orders",expenses:"Expenses",customers:"Customers","website-settings":"Website Settings","account-settings":"Account Settings"}[view];
+    document.querySelector(".portal-header h1").textContent = {dashboard:"Dashboard",bookshelf:"Bookshelf",releases:"Upcoming Releases",imports:"Import Reports",sales:"Sales Analytics",pages:"Pages Read",royalties:"Royalties",payments:"Payments",statements:"Monthly Statements",inventory:"Inventory",orders:"Direct Orders",expenses:"Expenses",customers:"Customers","website-settings":"Website Settings","account-settings":"Account Settings"}[view];
     for (const name of ["dashboard","bookshelf","releases","imports","sales","pages","royalties","payments","statements","inventory","orders","expenses","customers","website-settings","account-settings"]) {
         const link = document.getElementById(name+"-nav");
         link.classList.toggle("active",name===view);
         if(name===view) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current");
     }
+    document.title = document.querySelector(".portal-header h1").textContent + " | Zoe Ann Author";
+    if (document.activeElement?.closest(".portal-nav")) document.getElementById("main-content").focus({preventScroll:true});
     const version = ++requestVersion;
     loaded = false;
     if(settings){ await showSettings(view,()=>authorised && version===requestVersion); return; }
