@@ -68,27 +68,28 @@
         <section class="dashboard-overview" aria-labelledby="overview-title">
           <div class="dashboard-section-heading">
             <h3 id="overview-title">Publishing overview</h3>
-            <span class="dashboard-data-note">Awaiting data</span>
+            <span class="dashboard-data-note" id="report-note">Awaiting data</span>
           </div>
+          <label>Reporting snapshot <select id="dashboard-report" disabled><option>Loading reports...</option></select></label><p id="dashboard-report-status" role="status"></p>
           <div class="dashboard-stats">
             <article class="dashboard-stat">
               <h4>Estimated royalties</h4>
-              <p class="dashboard-stat-value" aria-label="Data unavailable">—</p>
-              <p class="dashboard-stat-note">NZD · Awaiting KDP reports</p>
+              <p class="dashboard-stat-value" id="stat-royalties">—</p>
+              <p class="dashboard-stat-note">Reported currencies · Estimated</p>
             </article>
             <article class="dashboard-stat">
               <h4>Books sold</h4>
-              <p class="dashboard-stat-value" aria-label="Data unavailable">—</p>
-              <p class="dashboard-stat-note">All formats · Awaiting KDP reports</p>
+              <p class="dashboard-stat-value" id="stat-units">—</p>
+              <p class="dashboard-stat-note">Paid eBooks and net print units</p>
             </article>
             <article class="dashboard-stat">
               <h4>KENP pages read</h4>
-              <p class="dashboard-stat-value" aria-label="Data unavailable">—</p>
-              <p class="dashboard-stat-note">Kindle reading · Awaiting KDP reports</p>
+              <p class="dashboard-stat-value" id="stat-pages">—</p>
+              <p class="dashboard-stat-note">Reported KENP</p>
             </article>
             <article class="dashboard-stat">
               <h4>Direct sales</h4>
-              <p class="dashboard-stat-value" aria-label="Data unavailable">—</p>
+              <p class="dashboard-stat-value" id="stat-direct">—</p>
               <p class="dashboard-stat-note">NZD · Awaiting order data</p>
             </article>
           </div>
@@ -98,7 +99,7 @@
           <section class="dashboard-content dashboard-performance">
             <h3>Sales performance</h3>
             <p class="dashboard-panel-subtitle">Orders and royalties over time</p>
-            <div class="dashboard-empty dashboard-chart-empty">
+            <div id="report-performance" class="dashboard-empty dashboard-chart-empty">
               <strong>No report data imported</strong>
               <p>Sales trends will appear once KDP reports are available.</p>
             </div>
