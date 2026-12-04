@@ -23,6 +23,6 @@ export async function logout() {
     await signOut(auth);
 }
 
-export async function watchAuthState(callback) {
+export function watchAuthState(callback) {
     return onAuthStateChanged(auth, callback);
 }
