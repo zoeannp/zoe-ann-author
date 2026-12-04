@@ -3,7 +3,7 @@ import "../css/portal.css";
 
 import { 
     watchAuthState,
-    isAdmin,
+    getAdminProfile,
     logout
 } from "../services/auth.js";
 
@@ -21,9 +21,9 @@ watchAuthState(async (user) => {
     }
 
     try {
-        const authorised = await isAdmin(user);
+        const adminProfile = await getAdminProfile(user);
 
-        if (!authorised) {
+        if (!adminProfile) {
             await logout();
             window.location.replace("./login.html");
             return;
@@ -32,11 +32,16 @@ watchAuthState(async (user) => {
         authStatus.hidden = true;
         portalContent.hidden = false;
 
+        const preferredName = typeof adminProfile.displayName === "string"
+            ? adminProfile.displayName.trim()
+            : "";
+
         welcomeMessage.textContent =
-            `Welcome back, ${user.displayName || "Administrator"}!`;
+            `Welcome back, ${preferredName || "Administrator"}!`;
     } catch (error) {
         console.error("Authorisation error:", error);
-        authStatus.textContent = "Unable to verify administration access."
+        authStatus.hidden = false;
+        authStatus.textContent = "Unable to verify administration access.";
     }
 });
 
