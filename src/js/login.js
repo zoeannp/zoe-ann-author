@@ -10,6 +10,9 @@ const loginButton = document.getElementById("google-login");
 const loginStatus = document.getElementById("login-status");
 
 loginButton.addEventListener("click", async () => {
+    loginButton.disabled = true;
+    loginStatus.textContent = "Signing in...";
+
     try {
         const user = await loginWithGoogle();
 
@@ -24,8 +27,7 @@ loginButton.addEventListener("click", async () => {
             return;
         }
 
-        loginStatus.textContent = "Signed in successfully.";
-        console.log("User UID:", user.uid);
+        loginStatus.textContent = "Administrator access granted.";
 
     } catch (error) {
         console.error("Login error:", error);
