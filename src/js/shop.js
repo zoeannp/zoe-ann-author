@@ -89,15 +89,18 @@ function renderCart(){
       const price=book.directOffers[row.edition].priceCents;
       el("p",money(price)+" each",copy,"cart-price");
       const controls=el("div",null,copy,"quantity-controls");
-      button("−",controls,()=>{const next=[...rows];if(next[index].qty<=1)next.splice(index,1);else next[index]={...next[index],qty:next[index].qty-1};saveCart(next);renderCart();},"quantity-button");
+      const minus=button("−",controls,()=>{const next=[...rows];if(next[index].qty<=1)next.splice(index,1);else next[index]={...next[index],qty:next[index].qty-1};saveCart(next);renderCart();},"quantity-button");
+      minus.setAttribute("aria-label","Decrease quantity of "+(book?.title??"item")+" — "+(editions[row.edition]??row.edition));
       el("span",String(row.qty),controls,"quantity-value").setAttribute("aria-label","Quantity "+row.qty);
-      button("+",controls,()=>{if(row.qty>=99)throw Error("Cart quantity limit reached.");const next=[...rows];next[index]={...next[index],qty:next[index].qty+1};saveCart(next);renderCart();},"quantity-button");
+      const plus=button("+",controls,()=>{if(row.qty>=99)throw Error("Cart quantity limit reached.");const next=[...rows];next[index]={...next[index],qty:next[index].qty+1};saveCart(next);renderCart();},"quantity-button");
+      plus.setAttribute("aria-label","Increase quantity of "+(book?.title??"item")+" — "+(editions[row.edition]??row.edition));
       el("strong",money(price*row.qty),copy,"cart-line-total");
     }else{
       el("p","This edition is currently unavailable.",copy,"checkout-warning");
     }
 
-    button("Remove",copy,()=>{saveCart(rows.filter((_,i)=>i!==index));renderCart();},"cart-remove");
+    const remove=button("Remove",copy,()=>{saveCart(rows.filter((_,i)=>i!==index));renderCart();},"cart-remove");
+    remove.setAttribute("aria-label","Remove "+(book?.title??"item")+" — "+(editions[row.edition]??row.edition)+" from cart");
   });
 
   const {subtotal,shipping,total,invalid}=cartSummary(rows);
@@ -206,10 +209,11 @@ function renderShop(){
       const info=el("div",null,row);
       el("strong",editions[key],info);
       el("span",money(offer.priceCents)+" · In stock",info,"shop-muted");
-      button("Add to cart",row,()=>{
+      const add=button("Add to cart",row,()=>{
         addCart(book.id,key);
         status.textContent=book.title+" — "+editions[key]+" added to cart.";
       });
+      add.setAttribute("aria-label","Add "+book.title+" — "+editions[key]+" to cart");
     }
   }
 
