@@ -49,7 +49,7 @@
 
           <div class="nav-group">
             <h2>System</h2>
-            <span>Import Reports</span>
+            <a href="#imports" id="imports-nav">Import Reports</a>
             <span>Website Settings</span>
             <span>Account Settings</span>
           </div>
@@ -134,6 +134,17 @@
           <p class="dashboard-panel-subtitle">Future release dates and undated hidden titles. Website visibility is managed separately.</p>
           <p id="releases-status" role="status"></p>
           <div id="releases-grid" class="bookshelf-grid"></div>
+        </section>
+        <section id="imports-view" hidden>
+          <h3>Import KDP reports</h3>
+          <p>Choose an original royalties estimator XLSX export. Reports are archived separately; overlapping reports are not added together.</p>
+          <div class="dashboard-content">
+            <label>Report file <input type="file" id="kdp-file" accept=".xlsx"></label>
+            <p id="kdp-status" role="status"></p>
+            <div id="kdp-preview"></div>
+            <button class="portal-action" id="kdp-save" disabled>Confirm import</button>
+          </div>
+          <section class="dashboard-content"><h3>Import history</h3><div id="kdp-history"></div></section>
         </section>
       </div>
       <dialog id="book-editor" class="book-editor">
