@@ -40,7 +40,7 @@ watchAuthState(async (user) => {
     }
 });
 
-logoutButton.addEventlistener("click", async () => {
+logoutButton.addEventListener("click", async () => {
     logoutButton.disabled = true;
 
     try {
