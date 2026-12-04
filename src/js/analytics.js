@@ -54,7 +54,7 @@ export async function showAnalytics(view,active){
     const token=generation;
     const valid=()=>token===generation&&active();
     const root=document.getElementById("analytics-view");
-    const heading=el("h3",{sales:"Processed orders",pages:"Kindle+ reading",royalties:"Estimated royalties"}[view],root);
+    const heading=el("h2",{sales:"Processed orders",pages:"Kindle+ reading",royalties:"Estimated royalties"}[view],root);
     const status=el("p","Loading reports...",root);status.setAttribute("role","status");
     try{
         const reports=await getImportHistory();
