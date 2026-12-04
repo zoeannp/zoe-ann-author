@@ -1,5 +1,6 @@
+import {shopEnabled,addCart} from "../services/shop.js";
 import { sitePath } from "../utils/paths.js";
-export function renderBookDetails(book, section) {
+export async function renderBookDetails(book, section) {
     const container = document.createElement("div");
     container.className = "container book-details-container";
 
@@ -54,7 +55,7 @@ export function renderBookDetails(book, section) {
         const offer = book.directOffers?.[key];
         return offer?.available === true && Number.isSafeInteger(offer.priceCents) && offer.priceCents > 0;
     });
-    if (offers.length) {
+    if (offers.length && await shopEnabled()) {
         const shop = document.createElement("section");
         shop.className = "book-description";
         shop.style.marginTop = "1.5rem";
@@ -70,12 +71,16 @@ export function renderBookDetails(book, section) {
             const name = document.createElement("strong");
             name.textContent = label + " — " + new Intl.NumberFormat("en-NZ",{style:"currency",currency:"NZD",currencyDisplay:"code"}).format(offer.priceCents/100);
             row.append(name,document.createTextNode(" · In stock"));
+            const add = document.createElement("button");
+            add.type="button"; add.className="btn btn-primary"; add.textContent="Add to cart";
+            add.onclick=()=>{try{addCart(book.id,key);add.textContent="Added — add another";}catch(e){alert(e.message);}};
+            row.append(document.createTextNode(" "),add);
             shop.append(row);
         }
         const contact = document.createElement("a");
         contact.className = "btn btn-primary";
-        contact.href = sitePath("contact.html");
-        contact.textContent = "Enquire about buying direct";
+        contact.href = sitePath("shop.html")+"?cart=1";
+        contact.textContent = "View cart";
         shop.append(contact);
         content.append(shop);
     }
