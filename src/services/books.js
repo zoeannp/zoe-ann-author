@@ -4,7 +4,7 @@ import {
     collection,
     query,
     where,
-    getDocs
+    getDocs, doc, writeBatch, serverTimestamp
 } from "firebase/firestore";
 
 const booksRef = collection(db, "books");
@@ -41,4 +41,28 @@ export async function getPublishedBookBySlug(slug) {
 export async function getAdminBooks() {
     const snapshot = await getDocs(booksRef);
     return snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
+}
+
+export async function saveAdminBook(id, fields) {
+    const snapshot = await getDocs(booksRef);
+    const target = id ? doc(booksRef, id) : doc(booksRef);
+    if (id && !snapshot.docs.some(item => item.id === id)) {
+        throw new Error("This book no longer exists.");
+    }
+    if (snapshot.docs.some(item => item.id !== target.id && item.data().slug === fields.slug)) {
+        throw new Error("That website slug is already in use.");
+    }
+    const batch = writeBatch(db);
+    if (fields.featured) {
+        for (const item of snapshot.docs) {
+            if (item.id !== target.id && item.data().featured === true) {
+                batch.update(item.ref, { featured: false });
+            }
+        }
+    }
+    const data = { ...fields, updatedAt: serverTimestamp() };
+    if (id) batch.update(target, data);
+    else batch.set(target, { ...data, createdAt: serverTimestamp() });
+    await batch.commit();
+    return target.id;
 }
