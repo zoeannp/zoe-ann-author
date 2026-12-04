@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NZ">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,10 +9,11 @@
   <body class="portal-body">
     <p id="auth-status" role="status">Verifying administrator access...</p>
 
-    <main id="portal-content" class="portal-layout" hidden>
-      <aside class="portal-sidebar">
+    <div id="portal-content" class="portal-layout" hidden>
+      <a class="skip-link" href="#main-content">Skip to main content</a>
+      <aside class="portal-sidebar" aria-label="Portal sidebar">
         <div class="portal-brand">
-          <h1>Zoe Ann</h1>
+          <p class="portal-brand-name">Zoe Ann</p>
           <p>Author Portal</p>
         </div>
 
@@ -59,9 +60,9 @@
         <button id="logout-button" class="portal-logout">Sign Out</button>
       </aside>
 
-      <div class="portal-main">
+      <main id="main-content" class="portal-main" tabindex="-1">
         <header class="portal-header">
-          <h2>Dashboard</h2>
+          <h1>Dashboard</h1>
           <p id="welcome-message"></p>
         </header>
 
@@ -152,7 +153,7 @@
           </div>
           <section class="dashboard-content"><h3>Import history</h3><div id="kdp-history"></div></section>
         </section>
-      </div>
+      </main>
       <dialog id="book-editor" class="book-editor">
         <form id="book-form">
           <h2 id="editor-title">Edit book</h2>
@@ -176,7 +177,7 @@
           <div class="editor-actions"><button type="button" id="cancel-book">Cancel</button><button class="portal-action" type="submit" id="save-book">Save changes</button></div>
         </form>
       </dialog>
-    </main>
+    </div>
 
     <script type="module" src="../src/js/portal.js"></script>
   </body>
