@@ -28,6 +28,7 @@ loginButton.addEventListener("click", async () => {
         }
 
         loginStatus.textContent = "Administrator access granted.";
+        window.location.href = "./index.html";
 
     } catch (error) {
         console.error("Login error:", error);
