@@ -409,3 +409,45 @@
 #bookshelf-status:not(:empty) {
     margin-bottom: 16px;
 }
+
+/* Catalogue editor */
+.portal-action {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border: 0;
+    border-radius: var(--border-radius);
+    padding: 9px 15px;
+    font: inherit;
+    cursor: pointer;
+}
+.portal-action:hover { background: var(--color-primary-hover); }
+.portal-action:disabled { opacity: .6; cursor: wait; }
+.bookshelf-card .portal-action { margin-top: 12px; font-size: .85rem; }
+.book-editor {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(720px, 94vw);
+    max-height: 90dvh;
+    overflow: auto;
+    padding: 26px;
+    background: var(--color-white);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+.book-editor::backdrop { background: rgba(0,0,0,.5); }
+.book-editor h2 { color: var(--color-primary); }
+.editor-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 20px 0; }
+.editor-fields label { display: grid; gap: 5px; font-size: .9rem; }
+.editor-fields input:not([type=checkbox]), .editor-fields textarea {
+    width: 100%; min-width: 0; padding: 10px; font: inherit;
+    border: 1px solid var(--color-border); border-radius: var(--border-radius);
+}
+.editor-fields .editor-wide { grid-column: 1 / -1; }
+.editor-fields .editor-check { display: flex; align-items: center; }
+.editor-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; }
+#cancel-book { padding: 9px 15px; font: inherit; background: transparent; border: 1px solid var(--color-border); border-radius: var(--border-radius); cursor: pointer; }
+#editor-status, #releases-status { color: var(--color-primary); font-size: .9rem; }
+#releases-grid { margin-top: 16px; }
+@media (max-width: 560px) { .editor-fields { grid-template-columns: 1fr; } }
