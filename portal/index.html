@@ -28,7 +28,7 @@
             <h2>Publishing</h2>
             <a href="#bookshelf" id="bookshelf-nav">Bookshelf</a>
             <a href="#releases" id="releases-nav">Upcoming Releases</a>
-            <span>Inventory</span>
+            <a href="#inventory" id="inventory-nav">Inventory</a>
           </div>
 
           <div class="nav-group">
@@ -42,9 +42,9 @@
 
           <div class="nav-group">
             <h2>Business</h2>
-            <span>Direct Orders</span>
-            <span>Expenses</span>
-            <span>Customers</span>
+            <a href="#orders" id="orders-nav">Direct Orders</a>
+            <a href="#expenses" id="expenses-nav">Expenses</a>
+            <a href="#customers" id="customers-nav">Customers</a>
           </div>
 
           <div class="nav-group">
@@ -90,7 +90,7 @@
             <article class="dashboard-stat">
               <h4>Direct sales</h4>
               <p class="dashboard-stat-value" id="stat-direct">—</p>
-              <p class="dashboard-stat-note">NZD · Awaiting order data</p>
+              <p class="dashboard-stat-note">NZD · All recorded offline sales</p>
             </article>
           </div>
         </section>
@@ -136,6 +136,7 @@
           <p id="releases-status" role="status"></p>
           <div id="releases-grid" class="bookshelf-grid"></div>
         </section>
+        <section id="business-view" hidden></section>
         <section id="finance-view" hidden></section>
         <section id="analytics-view" hidden></section>
         <section id="imports-view" hidden>
