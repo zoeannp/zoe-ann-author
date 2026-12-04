@@ -535,3 +535,196 @@ input[type="radio"] {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* Readability pass: larger type and stronger hierarchy */
+.portal-body,
+.portal-login {
+    font-size: 18px;
+}
+
+.portal-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.portal-main {
+    line-height: 1.65;
+}
+
+.portal-brand-name {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.portal-brand > p:not(.portal-brand-name) {
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    opacity: .95;
+}
+
+.nav-group h2 {
+    font-size: .82rem;
+    font-weight: 800;
+    opacity: .9;
+}
+
+.nav-group a,
+.nav-group span {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 12px;
+}
+
+.nav-group a.active,
+.nav-group a[aria-current="page"] {
+    font-weight: 800;
+    background-color: rgba(255, 255, 255, .2);
+}
+
+.portal-header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+}
+
+.portal-header p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #514a44;
+}
+
+.dashboard-section-heading h2,
+.dashboard-content h2,
+#analytics-view h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.dashboard-stat h3,
+.bookshelf-card h4,
+#analytics-view h3,
+#analytics-view h4 {
+    font-weight: 800;
+}
+
+.dashboard-stat h3 {
+    font-size: 1rem;
+}
+
+.dashboard-stat-value {
+    font-size: 2.25rem;
+    font-weight: 800;
+}
+
+.dashboard-data-note,
+.dashboard-stat-note,
+.dashboard-panel-subtitle,
+.bookshelf-card p,
+#bookshelf-count,
+#bookshelf-status,
+#releases-status,
+#editor-status {
+    font-size: .98rem;
+    color: #514a44;
+}
+
+.dashboard-data-note,
+.bookshelf-state,
+#bookshelf-count {
+    font-weight: 700;
+}
+
+.dashboard-empty {
+    font-size: 1rem;
+    color: #514a44;
+}
+
+.bookshelf-controls label,
+.editor-fields label,
+#dashboard-view label,
+#imports-view label,
+#settings-view label,
+#business-view label,
+#finance-view label,
+#analytics-view label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #3f3934;
+}
+
+.bookshelf-controls input,
+.bookshelf-controls select,
+.editor-fields input:not([type="checkbox"]),
+.editor-fields textarea,
+#dashboard-report,
+#analytics-view select,
+#settings-view input,
+#settings-view select,
+#settings-view textarea,
+#business-view input,
+#business-view select,
+#business-view textarea,
+#finance-view input,
+#finance-view select {
+    font-size: 1rem;
+    min-height: 46px;
+}
+
+.portal-action,
+.portal-logout,
+.google-login-btn,
+#cancel-book {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.report-summary-table {
+    font-size: 1rem;
+}
+
+.report-summary-table th {
+    font-weight: 800;
+}
+
+.report-summary-table td {
+    color: #302b27;
+}
+
+.login-container {
+    max-width: 460px;
+}
+
+.login-brand h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.login-brand p {
+    font-size: .95rem;
+    font-weight: 700;
+    color: #514a44;
+}
+
+.login-card h2 {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.login-card p,
+#login-status,
+.back-link {
+    font-size: 1rem;
+    color: #514a44;
+}
+
+@media (max-width: 768px) {
+    .portal-body,
+    .portal-login {
+        font-size: 17px;
+    }
+
+    .portal-header h1 {
+        font-size: 2.1rem;
+    }
+}
