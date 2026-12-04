@@ -451,3 +451,17 @@
 #editor-status, #releases-status { color: var(--color-primary); font-size: .9rem; }
 #releases-grid { margin-top: 16px; }
 @media (max-width: 560px) { .editor-fields { grid-template-columns: 1fr; } }
+
+/* Phase 2: report analytics */
+.report-summary-table { width:100%; border-collapse:collapse; text-align:left; font-size:.9rem; }
+.report-summary-table th,.report-summary-table td { padding:12px 10px; border-bottom:1px solid var(--color-border); overflow-wrap:anywhere; }
+.report-summary-table th { color:var(--color-primary); background:var(--color-background); }
+#report-performance { display:block; min-height:0; overflow-x:auto; }
+#dashboard-report,#analytics-view select { max-width:100%; padding:8px; border:1px solid var(--color-border); border-radius:6px; font:inherit; }
+#analytics-view { overflow-x:auto; }
+#analytics-view h3,#analytics-view h4 { margin:20px 0 12px; color:var(--color-primary); }
+#analytics-view p { margin:12px 0; }
+#analytics-view .report-summary-table { margin:16px 0; }
+.analytics-bar-row { display:grid; grid-template-columns:minmax(100px, 1fr) minmax(80px,3fr) minmax(45px,auto); gap:12px; align-items:center; padding:8px 0; font-size:.9rem; }
+.analytics-track { height:18px; border-radius:4px; background:#e5ded5; overflow:hidden; }
+.analytics-bar { height:100%; background:var(--color-primary); border-radius:4px; }
