@@ -64,9 +64,60 @@
           <p id="welcome-message"></p>
         </header>
 
-        <section class="dashboard-content">
-          <p>Your publishing overview will appear here.</p>
+        <section class="dashboard-overview" aria-labelledby="overview-title">
+          <div class="dashboard-section-heading">
+            <h3 id="overview-title">Publishing overview</h3>
+            <span class="dashboard-data-note">Awaiting data</span>
+          </div>
+          <div class="dashboard-stats">
+            <article class="dashboard-stat">
+              <h4>Estimated royalties</h4>
+              <p class="dashboard-stat-value" aria-label="Data unavailable">—</p>
+              <p class="dashboard-stat-note">NZD · Awaiting KDP reports</p>
+            </article>
+            <article class="dashboard-stat">
+              <h4>Books sold</h4>
+              <p class="dashboard-stat-value" aria-label="Data unavailable">—</p>
+              <p class="dashboard-stat-note">All formats · Awaiting KDP reports</p>
+            </article>
+            <article class="dashboard-stat">
+              <h4>KENP pages read</h4>
+              <p class="dashboard-stat-value" aria-label="Data unavailable">—</p>
+              <p class="dashboard-stat-note">Kindle reading · Awaiting KDP reports</p>
+            </article>
+            <article class="dashboard-stat">
+              <h4>Direct sales</h4>
+              <p class="dashboard-stat-value" aria-label="Data unavailable">—</p>
+              <p class="dashboard-stat-note">NZD · Awaiting order data</p>
+            </article>
+          </div>
         </section>
+
+        <div class="dashboard-panels">
+          <section class="dashboard-content dashboard-performance">
+            <h3>Sales performance</h3>
+            <p class="dashboard-panel-subtitle">Orders and royalties over time</p>
+            <div class="dashboard-empty dashboard-chart-empty">
+              <strong>No report data imported</strong>
+              <p>Sales trends will appear once KDP reports are available.</p>
+            </div>
+          </section>
+          <section class="dashboard-content">
+            <h3>Top-performing books</h3>
+            <p class="dashboard-panel-subtitle">Compare titles by sales and royalties.</p>
+            <div class="dashboard-empty"><p>Awaiting KDP reports</p></div>
+          </section>
+          <section class="dashboard-content">
+            <h3>Upcoming releases</h3>
+            <p class="dashboard-panel-subtitle">Keep track of your publishing schedule.</p>
+            <div class="dashboard-empty"><p>Release tracking not connected</p></div>
+          </section>
+          <section class="dashboard-content">
+            <h3>Recent activity</h3>
+            <p class="dashboard-panel-subtitle">Updates from your publishing business.</p>
+            <div class="dashboard-empty"><p>Activity tracking not connected</p></div>
+          </section>
+        </div>
       </div>
     </main>
 
