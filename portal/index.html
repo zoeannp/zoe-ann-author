@@ -1,26 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="robots" content="noindex, nofollow">
-        <title>Dashboard | Zoe Ann Author</title>
-    </head>
-    <body>
-        <p id="auth-status">Verifying administrator access...</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Dashboard | Zoe Ann Author</title>
+  </head>
+  <body class="portal-body">
+    <p id="auth-status" role="status">Verifying administrator access...</p>
 
-        <main id="portal-content" hidden>
-            <header>
-                <h1>Author Management Portal</h1>
-                <button id="logout-button">Sign Out</button>
-            </header>
+    <main id="portal-content" class="portal-layout" hidden>
+      <aside class="portal-sidebar">
+        <div class="portal-brand">
+          <h1>Zoe Ann</h1>
+          <p>Author Portal</p>
+        </div>
 
-            <section>
-                <h2>Dashboard</h2>
-                <p id="welcome-message"></p>
-            </section>
-        </main>
+        <nav class="portal-nav" aria-label="Portal navigation">
+          <div class="nav-group">
+            <h2>Overview</h2>
+            <a href="./index.html" class="active" aria-current="page">
+              Dashboard
+            </a>
+          </div>
 
-        <script type="module" src="../src/js/portal.js"></script>
-    </body>
+          <div class="nav-group">
+            <h2>Publishing</h2>
+            <span>Bookshelf</span>
+            <span>Upcoming Releases</span>
+            <span>Inventory</span>
+          </div>
+
+          <div class="nav-group">
+            <h2>Reports</h2>
+            <span>Sales Analytics</span>
+            <span>Pages Read</span>
+            <span>Royalties</span>
+            <span>Payments</span>
+            <span>Monthly Statements</span>
+          </div>
+
+          <div class="nav-group">
+            <h2>Business</h2>
+            <span>Direct Orders</span>
+            <span>Expenses</span>
+            <span>Customers</span>
+          </div>
+
+          <div class="nav-group">
+            <h2>System</h2>
+            <span>Import Reports</span>
+            <span>Website Settings</span>
+            <span>Account Settings</span>
+          </div>
+        </nav>
+
+        <button id="logout-button" class="portal-logout">Sign Out</button>
+      </aside>
+
+      <div class="portal-main">
+        <header class="portal-header">
+          <h2>Dashboard</h2>
+          <p id="welcome-message"></p>
+        </header>
+
+        <section class="dashboard-content">
+          <p>Your publishing overview will appear here.</p>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="../src/js/portal.js"></script>
+  </body>
 </html>
