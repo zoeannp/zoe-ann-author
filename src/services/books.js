@@ -36,3 +36,9 @@ export async function getPublishedBookBySlug(slug) {
     const doc = snapshot.docs[0];
     return { ...doc.data(), id: doc.id };
 }
+
+// Firestore rules must authorise unrestricted catalogue reads for administrators.
+export async function getAdminBooks() {
+    const snapshot = await getDocs(booksRef);
+    return snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
+}
