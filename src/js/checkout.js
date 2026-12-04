@@ -41,7 +41,11 @@ function render(){
   const grid=el("div",null,root,"checkout-layout");
   const form=el("form",null,grid,"checkout-form");
   el("h2","Delivery details",form);
-  el("p","These details are not submitted or stored yet. Stripe checkout will handle the live order flow once connected.",form,"shop-muted");
+  const privacyNote=el("p",null,form,"shop-muted");
+  privacyNote.append(document.createTextNode("These details are not submitted or stored yet. Stripe checkout will handle the live order flow once connected. Read the "));
+  const privacyLink=el("a","privacy statement",privacyNote);
+  privacyLink.href=sitePath("privacy.html");
+  privacyNote.append(document.createTextNode(" to see how personal information is handled."));
   const fields=[["Full name","text","name"],["Email","email","email"],["Address line 1","text","address1"],["Address line 2","text","address2"],["Town / city","text","city"],["Region / state","text","region"],["Postcode / ZIP","text","postcode"]];
   for(const [label,type,name] of fields){
     const l=el("label",label,form,"checkout-field");
