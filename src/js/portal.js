@@ -1,5 +1,5 @@
 import "../css/style.css";
-import {parseReport, importReport, getImportHistory} from "../services/kdp.js";
+import {parseReport, importReport, getImportHistory, getReportSummary} from "../services/kdp.js";
 import "../css/portal.css";
 import { getAdminBooks, saveAdminBook } from "../services/books.js";
 import { sitePath } from "../utils/paths.js";
@@ -21,6 +21,7 @@ let requestVersion = 0;
 
 watchAuthState(async (user) => {
     authorised = false;
+    clearReportDashboard();
     if (editor.open) editor.close();
     pendingReport = null;
     importGeneration++;
@@ -249,6 +250,7 @@ async function showView() {
     }
     const version = ++requestVersion;
     loaded = false;
+    if(view === "dashboard") loadDashboardReports(version);
     if(view === "imports"){ await refreshImports(version); return; }
     catalogue = [];
     grid.replaceChildren();
@@ -334,3 +336,78 @@ kdpSave.addEventListener("click",async()=>{
     } catch(error){ if(authorised && generation === importGeneration) { kdpStatus.textContent = error.message; kdpSave.disabled = false; } }
     finally { kdpFile.disabled = false; }
 });
+
+const reportSelect = document.getElementById("dashboard-report");
+const reportStatus = document.getElementById("dashboard-report-status");
+const performance = document.getElementById("report-performance");
+let reportGeneration = 0;
+function clearReportDashboard(){
+    reportGeneration++;
+    for(const id of ["royalties","units","pages"]) document.getElementById("stat-"+id).textContent = "—";
+    document.getElementById("report-note").textContent = "Awaiting data";
+    performance.textContent = "No report selected.";
+    reportStatus.textContent = "";
+    reportSelect.replaceChildren();
+    reportSelect.disabled = true;
+}
+async function loadDashboardReports(version){
+    clearReportDashboard();
+    reportStatus.textContent = "Loading reporting snapshots...";
+    try {
+        const reports = await getImportHistory();
+        if(!authorised || version !== requestVersion) return;
+        for(const report of reports){
+            const option = document.createElement("option");
+            option.value = report.id;
+            option.textContent = report.filename + " · " + (report.importedAt?.toDate().toLocaleString() || "Pending");
+            reportSelect.append(option);
+        }
+        if(!reports.length){ reportStatus.textContent = "No reports imported yet."; return; }
+        reportSelect.disabled = false;
+        await displayReport(version);
+    } catch(error){ if(authorised && version === requestVersion) reportStatus.textContent = error.message; }
+}
+const money = (currency,value) => new Intl.NumberFormat("en-NZ",{style:"currency",currency,currencyDisplay:"code"}).format(value);
+function formatRoyalties(values){
+    const entries = Object.entries(values).filter(([,v])=>Math.abs(v)>0.00000001);
+    return entries.length ? entries.map(([c,v])=>money(c,v)).join(" · ") : "0 (reported currencies)";
+}
+async function displayReport(version = requestVersion){
+    const generation = ++reportGeneration;
+    for(const id of ["royalties","units","pages"]) document.getElementById("stat-"+id).textContent = "—";
+    performance.textContent = "Loading report...";
+    reportStatus.textContent = "Loading summary...";
+    document.getElementById("report-note").textContent = "Loading";
+    try {
+        const rows = await getReportSummary(reportSelect.value);
+        if(!authorised || version !== requestVersion || generation !== reportGeneration) return;
+        if(!rows.length){ reportStatus.textContent = "No summary rows."; performance.textContent = "No data."; return; }
+        const totals = {};
+        for(const row of rows) for(const [c,v] of Object.entries(row.royalties)) totals[c]=(totals[c]||0)+v;
+        document.getElementById("stat-royalties").textContent = formatRoyalties(totals);
+        document.getElementById("stat-units").textContent = rows.reduce((n,r)=>n+r.units,0).toLocaleString();
+        document.getElementById("stat-pages").textContent = rows.reduce((n,r)=>n+r.pages,0).toLocaleString();
+        document.getElementById("report-note").textContent = "Selected report";
+        reportStatus.textContent = rows[0].label + " – " + rows.at(-1).label + " · Selected export only; months may be partial.";
+        performance.replaceChildren();
+        const table = document.createElement("table");
+        table.className = "report-summary-table";
+        const head = table.createTHead().insertRow();
+        for(const label of ["Month","Units","KENP","Estimated royalties"]){
+            const th = document.createElement("th"); th.scope="col"; th.textContent=label; head.append(th);
+        }
+        const body = table.createTBody();
+        for(const row of rows){
+            const tr = body.insertRow();
+            for(const value of [row.label,row.units.toLocaleString(),row.pages.toLocaleString(),formatRoyalties(row.royalties)]) tr.insertCell().textContent=value;
+        }
+        performance.append(table);
+    } catch(error){
+        if(authorised && version === requestVersion && generation === reportGeneration){
+            reportStatus.textContent = "Unable to read summary: " + error.message;
+            performance.textContent = "Summary unavailable.";
+            document.getElementById("report-note").textContent = "Unavailable";
+        }
+    }
+}
+reportSelect.addEventListener("change",()=>{ if(authorised) displayReport(); });
