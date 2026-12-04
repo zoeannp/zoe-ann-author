@@ -1,4 +1,5 @@
 import "../css/style.css";
+import {showAnalytics,clearAnalytics} from "./analytics.js";
 import {parseReport, importReport, getImportHistory, getReportSummary} from "../services/kdp.js";
 import "../css/portal.css";
 import { getAdminBooks, saveAdminBook } from "../services/books.js";
@@ -22,6 +23,7 @@ let requestVersion = 0;
 watchAuthState(async (user) => {
     authorised = false;
     clearReportDashboard();
+    clearAnalytics();
     if (editor.open) editor.close();
     pendingReport = null;
     importGeneration++;
@@ -237,19 +239,23 @@ function renderReleases() {
 }
 async function showView() {
     if (!authorised) return;
-    const view = ["#bookshelf","#releases","#imports"].includes(location.hash) ? location.hash.slice(1) : "dashboard";
+    const view = ["#bookshelf","#releases","#imports","#sales","#pages","#royalties"].includes(location.hash) ? location.hash.slice(1) : "dashboard";
+    const analytics = ["sales","pages","royalties"].includes(view);
+    clearAnalytics();
+    document.getElementById("analytics-view").hidden = !analytics;
     document.getElementById("imports-view").hidden = view !== "imports";
     dashboardView.hidden = view !== "dashboard";
     bookshelfView.hidden = view !== "bookshelf";
     releaseView.hidden = view !== "releases";
-    document.querySelector(".portal-header h2").textContent = {dashboard:"Dashboard",bookshelf:"Bookshelf",releases:"Upcoming Releases",imports:"Import Reports"}[view];
-    for (const name of ["dashboard","bookshelf","releases","imports"]) {
+    document.querySelector(".portal-header h2").textContent = {dashboard:"Dashboard",bookshelf:"Bookshelf",releases:"Upcoming Releases",imports:"Import Reports",sales:"Sales Analytics",pages:"Pages Read",royalties:"Royalties"}[view];
+    for (const name of ["dashboard","bookshelf","releases","imports","sales","pages","royalties"]) {
         const link = document.getElementById(name+"-nav");
         link.classList.toggle("active",name===view);
         if(name===view) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current");
     }
     const version = ++requestVersion;
     loaded = false;
+    if(analytics){ await showAnalytics(view,()=>authorised && version===requestVersion); return; }
     if(view === "dashboard") loadDashboardReports(version);
     if(view === "imports"){ await refreshImports(version); return; }
     catalogue = [];
