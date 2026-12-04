@@ -280,6 +280,8 @@
     gap: 8px;
     margin-bottom: 16px;
 }
+.dashboard-section-heading h2,
+.dashboard-content h2,
 .dashboard-section-heading h3,
 .dashboard-content h3 {
     color: var(--color-primary);
@@ -303,7 +305,7 @@
     border: 1px solid var(--color-border);
     border-radius: 12px;
 }
-.dashboard-stat h4 {
+.dashboard-stat h3 {
     font-family: var(--font-body);
     font-size: 0.9rem;
     font-weight: 600;
@@ -459,7 +461,7 @@
 #report-performance { display:block; min-height:0; overflow-x:auto; }
 #dashboard-report,#analytics-view select { max-width:100%; padding:8px; border:1px solid var(--color-border); border-radius:6px; font:inherit; }
 #analytics-view { overflow-x:auto; }
-#analytics-view h3,#analytics-view h4 { margin:20px 0 12px; color:var(--color-primary); }
+#analytics-view h2,#analytics-view h3,#analytics-view h4 { margin:20px 0 12px; color:var(--color-primary); }
 #analytics-view p { margin:12px 0; }
 #analytics-view .report-summary-table { margin:16px 0; }
 .analytics-bar-row { display:grid; grid-template-columns:minmax(100px, 1fr) minmax(80px,3fr) minmax(45px,auto); gap:12px; align-items:center; padding:8px 0; font-size:.9rem; }
