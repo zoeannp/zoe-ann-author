@@ -1,4 +1,5 @@
 import "../css/style.css";
+import {parseReport, importReport, getImportHistory} from "../services/kdp.js";
 import "../css/portal.css";
 import { getAdminBooks, saveAdminBook } from "../services/books.js";
 import { sitePath } from "../utils/paths.js";
@@ -21,6 +22,13 @@ let requestVersion = 0;
 watchAuthState(async (user) => {
     authorised = false;
     if (editor.open) editor.close();
+    pendingReport = null;
+    importGeneration++;
+    document.getElementById("kdp-file").value = "";
+    document.getElementById("kdp-preview").replaceChildren();
+    document.getElementById("kdp-history").replaceChildren();
+    document.getElementById("kdp-status").textContent = "";
+    document.getElementById("kdp-save").disabled = true;
     catalogue = [];
     requestVersion++;
     document.getElementById("bookshelf-grid").replaceChildren();
@@ -228,18 +236,20 @@ function renderReleases() {
 }
 async function showView() {
     if (!authorised) return;
-    const view = ["#bookshelf","#releases"].includes(location.hash) ? location.hash.slice(1) : "dashboard";
+    const view = ["#bookshelf","#releases","#imports"].includes(location.hash) ? location.hash.slice(1) : "dashboard";
+    document.getElementById("imports-view").hidden = view !== "imports";
     dashboardView.hidden = view !== "dashboard";
     bookshelfView.hidden = view !== "bookshelf";
     releaseView.hidden = view !== "releases";
-    document.querySelector(".portal-header h2").textContent = {dashboard:"Dashboard",bookshelf:"Bookshelf",releases:"Upcoming Releases"}[view];
-    for (const name of ["dashboard","bookshelf","releases"]) {
+    document.querySelector(".portal-header h2").textContent = {dashboard:"Dashboard",bookshelf:"Bookshelf",releases:"Upcoming Releases",imports:"Import Reports"}[view];
+    for (const name of ["dashboard","bookshelf","releases","imports"]) {
         const link = document.getElementById(name+"-nav");
         link.classList.toggle("active",name===view);
         if(name===view) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current");
     }
     const version = ++requestVersion;
     loaded = false;
+    if(view === "imports"){ await refreshImports(version); return; }
     catalogue = [];
     grid.replaceChildren();
     document.getElementById("releases-grid").replaceChildren();
@@ -265,3 +275,62 @@ async function showView() {
 window.addEventListener("hashchange", showView);
 search.addEventListener("input", () => { if(loaded) renderCatalogue(); });
 filter.addEventListener("change", () => { if(loaded) renderCatalogue(); });
+
+let pendingReport = null;
+let importGeneration = 0;
+const kdpFile = document.getElementById("kdp-file");
+const kdpSave = document.getElementById("kdp-save");
+const kdpStatus = document.getElementById("kdp-status");
+const kdpPreview = document.getElementById("kdp-preview");
+async function refreshImports(version = requestVersion){
+    const history = document.getElementById("kdp-history");
+    history.textContent = "Loading...";
+    try {
+        const records = await getImportHistory();
+        if(!authorised || version !== requestVersion) return;
+        history.replaceChildren();
+        if(!records.length) history.textContent = "No reports imported yet.";
+        for(const record of records){
+            const p = document.createElement("p");
+            p.textContent = record.filename + " · " + record.rowCount + " rows · " + (record.importedAt?.toDate().toLocaleString() || "Pending timestamp");
+            history.append(p);
+        }
+    } catch(error){ if(authorised && version === requestVersion) history.textContent = "Unable to load import history: " + error.message; }
+}
+kdpFile.addEventListener("change",async()=>{
+    const generation = ++importGeneration;
+    pendingReport = null;
+    kdpSave.disabled = true;
+    kdpPreview.replaceChildren();
+    if(!authorised || !kdpFile.files.length) return;
+    kdpStatus.textContent = "Validating workbook...";
+    try {
+        const report = await parseReport(kdpFile.files[0]);
+        if(!authorised || generation !== importGeneration) return;
+        pendingReport = report;
+        for(const [name,sheet] of Object.entries(report.sheets)){
+            const p = document.createElement("p");
+            p.textContent = name + ": " + sheet.rows.length + " rows";
+            kdpPreview.append(p);
+        }
+        kdpStatus.textContent = "Workbook validated. Review worksheet counts before importing.";
+        kdpSave.disabled = false;
+    } catch(error){ if(generation === importGeneration) kdpStatus.textContent = error.message; }
+});
+kdpSave.addEventListener("click",async()=>{
+    if(!authorised || !pendingReport) return;
+    const report = pendingReport;
+    const generation = importGeneration;
+    kdpSave.disabled = kdpFile.disabled = true;
+    kdpStatus.textContent = "Importing...";
+    try {
+        await importReport(report);
+        if(!authorised || generation !== importGeneration) return;
+        pendingReport = null;
+        kdpFile.value = "";
+        kdpPreview.replaceChildren();
+        kdpStatus.textContent = "Report imported successfully.";
+        await refreshImports();
+    } catch(error){ if(authorised && generation === importGeneration) { kdpStatus.textContent = error.message; kdpSave.disabled = false; } }
+    finally { kdpFile.disabled = false; }
+});
