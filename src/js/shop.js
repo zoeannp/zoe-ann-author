@@ -1,0 +1,17 @@
+import "../css/style.css";
+import "../css/components.css";
+import {renderNavbar} from "../components/navbar.js";
+import {renderFooter} from "../components/footer.js";
+import {sitePath} from "../utils/paths.js";
+import {db} from "../services/firebase.js";
+import {collection,query,where,getDocsFromServer} from "firebase/firestore";
+import {shopEnabled,offers,editions,money,cart,saveCart,addCart} from "../services/shop.js";
+renderNavbar();renderFooter();
+const root=document.getElementById("shop-content"),isCart=new URLSearchParams(location.search).has("cart");
+document.getElementById("shop-title").textContent=isCart?"Your cart":"Shop direct";
+const el=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;};
+const button=(label,parent,fn)=>{const b=el("button",label,parent);b.className="btn btn-primary";b.type="button";b.onclick=()=>{try{fn();}catch(e){alert(e.message);}};return b;};
+let books=[];
+function render(){root.replaceChildren();if(isCart){let total=0,invalid=false;const rows=cart();if(!rows.length)el("p","Your cart is empty.",root);rows.forEach((r,i)=>{const b=books.find(b=>b.id===r.id),valid=b&&offers(b).includes(r.edition);const panel=el("section","",root);panel.style.cssText="padding:1rem 0;border-bottom:1px solid #d8d2ca";el("h2",(b?.title??"Unavailable book")+" — "+editions[r.edition],panel);if(valid){const price=b.directOffers[r.edition].priceCents;total+=price*r.qty;el("p",money(price)+" each · "+money(price*r.qty),panel);}else{invalid=true;el("p","Currently unavailable. Remove this item before ordering.",panel);}const label=el("label","Quantity ",panel),q=el("input","",label);q.type="number";q.min=1;q.max=99;q.value=r.qty;q.onchange=()=>{const n=Number(q.value);if(!Number.isInteger(n)||n<1||n>99){q.value=r.qty;return;}try{rows[i].qty=n;saveCart(rows);render();}catch(e){alert(e.message);}};button("Remove",panel,()=>{saveCart(rows.filter((_,j)=>j!==i));render();});});el("h2","Subtotal: "+money(total),root);el("p","Shipping excluded. Stock is not reserved. Online payment is not available yet.",root);if(invalid)el("p","Subtotal excludes unavailable items.",root);const link=el("a","Continue shopping",root);link.href=sitePath("shop.html");return;}
+const available=books.filter(b=>offers(b).length);if(!available.length)el("p","No direct-purchase editions are currently available.",root);for(const b of available){const panel=el("section","",root);panel.style.cssText="display:flex;flex-wrap:wrap;gap:1rem;padding:1rem 0;border-bottom:1px solid #d8d2ca";if(b.coverUrl){const img=el("img","",panel);img.src=sitePath(b.coverUrl);img.alt=b.title+" cover";img.style.cssText="width:120px;object-fit:contain;align-self:start";}const details=el("div","",panel);const link=el("a",b.title,el("h2","",details));link.href=sitePath("book.html")+"?slug="+encodeURIComponent(b.slug);el("p",b.author??"",details);for(const k of offers(b)){const row=el("p",editions[k]+" · "+money(b.directOffers[k].priceCents)+" · In stock ",details);button("Add to cart",row,()=>{addCart(b.id,k);status.textContent=b.title+" added to cart.";});}}const status=el("p","",root);status.setAttribute("role","status");}
+(async()=>{try{if(!await shopEnabled()){root.textContent="The direct shop is currently closed.";return;}const snap=await getDocsFromServer(query(collection(db,"books"),where("published","==",true)));books=snap.docs.map(d=>({...d.data(),id:d.id}));render();}catch(e){root.textContent="Unable to load the shop. Please refresh and try again.";}})();
