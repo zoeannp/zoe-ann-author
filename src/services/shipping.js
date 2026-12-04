@@ -1,0 +1,6 @@
+import {db} from "./firebase.js";
+import {doc,getDocFromServer} from "firebase/firestore";
+export const countries={NZ:"🇳🇿 New Zealand",AU:"🇦🇺 Australia",GB:"🇬🇧 United Kingdom",IE:"🇮🇪 Ireland",CA:"🇨🇦 Canada",US:"🇺🇸 United States"};
+export const defaults={NZ:{enabled:true,rates:[1000,1200,1500,2000],rural:600},AU:{enabled:true,rates:[2500,3000,4500]},GB:{enabled:true,rates:[4500,6000,9500]},IE:{enabled:true,rates:[4500,6000,9500]},CA:{enabled:true,rates:[4500,6000,9500]},US:{enabled:true,rates:[4000,5500,9000],handling:1500}};
+export async function loadShipping(){return (await getDocFromServer(doc(db,"publicSettings","shipping"))).data()?.zones??null;}
+export function estimate(zones,country,rows,books,rural,parcel){const z=zones?.[country];if(!z?.enabled||!rows.length)return null;let weight=0;for(const r of rows){const o=books.find(b=>b.id===r.id)?.directOffers?.[r.edition];if(!o?.available||!Number.isInteger(o.weightGrams)||o.weightGrams<=0)return null;weight+=r.qty*o.weightGrams;}weight+=100;if(country==="NZ"){if(!Number.isInteger(parcel)||parcel<0||parcel>3)return null;return z.rates[parcel]+(rural?z.rural:0);}const i=[500,1000,2000].findIndex(n=>weight<=n);return i<0?null:z.rates[i]+(country==="US"?z.handling:0);}
