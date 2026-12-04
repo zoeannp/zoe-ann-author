@@ -1,3 +1,4 @@
+import {shopEnabled,cart} from "../services/shop.js";
 import { sitePath } from "../utils/paths.js";
 export function renderNavbar() {
     const navbar = document.getElementById('navbar');
@@ -23,6 +24,7 @@ export function renderNavbar() {
         </div>
         </nav>
     `;
+    shopEnabled().then(enabled=>{if(!enabled)return;const links=navbar.querySelector(".nav-links");for(const [label,path] of [["Shop","shop.html"],["Cart","shop.html?cart=1"]]){const li=document.createElement("li"),a=document.createElement("a");a.href=sitePath(path);a.textContent=label;li.append(a);links.append(li);if(label==="Cart"){const update=()=>a.textContent="Cart ("+cart().reduce((n,r)=>n+r.qty,0)+")";update();window.addEventListener("cart-change",update);window.addEventListener("storage",update);}}});
     const toggle = navbar.querySelector(".nav-toggle");
     const links = navbar.querySelector(".nav-links");
     toggle.addEventListener("click", () => {
