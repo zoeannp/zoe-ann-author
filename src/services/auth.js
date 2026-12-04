@@ -29,14 +29,19 @@ export function watchAuthState(callback) {
     return onAuthStateChanged(auth, callback);
 }
 
-export async function isAdmin(user) {
-    if (!user) {
-        return false;
-    }
+export async function getAdminProfile(user) {
+    if (!user) return null;
 
     const adminRef = doc(db, "admins", user.uid);
     const adminSnapshot = await getDoc(adminRef);
 
-    return adminSnapshot.exists()
-        && adminSnapshot.data().active === true;
+    if (!adminSnapshot.exists() || adminSnapshot.data().active !== true) {
+        return null;
+    }
+
+    return adminSnapshot.data();
+}
+
+export async function isAdmin(user) {
+    return (await getAdminProfile(user)) !== null;
 }
