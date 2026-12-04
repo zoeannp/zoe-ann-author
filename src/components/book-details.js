@@ -1,5 +1,6 @@
+import {shopEnabled,addCart} from "../services/shop.js";
 import { sitePath } from "../utils/paths.js";
-export function renderBookDetails(book, section) {
+export async function renderBookDetails(book, section) {
     const container = document.createElement("div");
     container.className = "container book-details-container";
 
@@ -49,6 +50,40 @@ export function renderBookDetails(book, section) {
         }
     }
 
+    const editions = {"paperback":"Paperback","signed-paperback":"Signed paperback","hardcover":"Hardcover","signed-hardcover":"Signed hardcover"};
+    const offers = Object.entries(editions).filter(([key]) => {
+        const offer = book.directOffers?.[key];
+        return offer?.available === true && Number.isSafeInteger(offer.priceCents) && offer.priceCents > 0;
+    });
+    if (offers.length && await shopEnabled()) {
+        const shop = document.createElement("section");
+        shop.className = "book-description";
+        shop.style.marginTop = "1.5rem";
+        const heading = document.createElement("h2");
+        heading.textContent = "Buy direct";
+        shop.append(heading);
+        const note = document.createElement("p");
+        note.textContent = "Available editions · NZD · Shipping not included. Online checkout is coming soon.";
+        shop.append(note);
+        for (const [key,label] of offers) {
+            const offer = book.directOffers[key];
+            const row = document.createElement("p");
+            const name = document.createElement("strong");
+            name.textContent = label + " — " + new Intl.NumberFormat("en-NZ",{style:"currency",currency:"NZD",currencyDisplay:"code"}).format(offer.priceCents/100);
+            row.append(name,document.createTextNode(" · In stock"));
+            const add = document.createElement("button");
+            add.type="button"; add.className="btn btn-primary"; add.textContent="Add to cart"; add.setAttribute("aria-label",`Add ${book.title} — ${label} to cart`);
+            add.onclick=()=>{try{addCart(book.id,key);add.textContent="Added — add another";}catch(e){alert(e.message);}};
+            row.append(document.createTextNode(" "),add);
+            shop.append(row);
+        }
+        const contact = document.createElement("a");
+        contact.className = "btn btn-primary";
+        contact.href = sitePath("shop.html")+"?cart=1";
+        contact.textContent = "View cart";
+        shop.append(contact);
+        content.append(shop);
+    }
     container.append(cover, content);
     section.replaceChildren(container);
     document.title = `${book.title} | Zoe Ann`;

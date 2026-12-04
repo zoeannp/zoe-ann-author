@@ -6,7 +6,7 @@ export default defineConfig({
     build: {
         rollupOptions: {
             input: Object.fromEntries(
-                ["index", "books", "book", "about", "contact"].map(name => [
+                ["index", "books", "book", "shop", "checkout", "about", "contact", "privacy", "accessibility", "portal/index", "portal/login"].map(name => [
                     name, fileURLToPath(new URL(`./${name}.html`, import.meta.url))
                 ])
             )

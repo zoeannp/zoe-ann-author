@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Dashboard | Zoe Ann Author</title>
+  </head>
+  <body class="portal-body">
+    <p id="auth-status" role="status">Verifying administrator access...</p>
+
+    <div id="portal-content" class="portal-layout" hidden>
+      <a class="skip-link" href="#main-content">Skip to main content</a>
+      <aside class="portal-sidebar" aria-label="Portal sidebar">
+        <div class="portal-brand">
+          <p class="portal-brand-name">Zoe Ann</p>
+          <p>Author Portal</p>
+        </div>
+
+        <nav class="portal-nav" aria-label="Portal navigation">
+          <div class="nav-group">
+            <h2>Overview</h2>
+            <a href="#dashboard" id="dashboard-nav" class="active" aria-current="page">
+              Dashboard
+            </a>
+          </div>
+
+          <div class="nav-group">
+            <h2>Publishing</h2>
+            <a href="#bookshelf" id="bookshelf-nav">Bookshelf</a>
+            <a href="#releases" id="releases-nav">Upcoming Releases</a>
+            <a href="#inventory" id="inventory-nav">Inventory</a>
+          </div>
+
+          <div class="nav-group">
+            <h2>Reports</h2>
+            <a href="#sales" id="sales-nav">Sales Analytics</a>
+            <a href="#pages" id="pages-nav">Pages Read</a>
+            <a href="#royalties" id="royalties-nav">Royalties</a>
+            <a href="#payments" id="payments-nav">Payments</a>
+            <a href="#statements" id="statements-nav">Monthly Statements</a>
+          </div>
+
+          <div class="nav-group">
+            <h2>Business</h2>
+            <a href="#orders" id="orders-nav">Direct Orders</a>
+            <a href="#expenses" id="expenses-nav">Expenses</a>
+            <a href="#customers" id="customers-nav">Customers</a>
+          </div>
+
+          <div class="nav-group">
+            <h2>System</h2>
+            <a href="#imports" id="imports-nav">Import Reports</a>
+            <a href="#website-settings" id="website-settings-nav">Website Settings</a>
+            <a href="#account-settings" id="account-settings-nav">Account Settings</a>
+          </div>
+        </nav>
+
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="portal-logout" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px;">View author website ↗</a>
+        <button id="logout-button" class="portal-logout">Sign Out</button>
+      </aside>
+
+      <main id="main-content" class="portal-main" tabindex="-1">
+        <header class="portal-header">
+          <h1>Dashboard</h1>
+          <p id="welcome-message"></p>
+        </header>
+
+        <div id="dashboard-view">
+        <section class="dashboard-overview" aria-labelledby="overview-title">
+          <div class="dashboard-section-heading">
+            <h2 id="overview-title">Publishing overview</h2>
+            <span class="dashboard-data-note" id="report-note">Awaiting data</span>
+          </div>
+          <label>Reporting snapshot <select id="dashboard-report" disabled><option>Loading reports...</option></select></label><p id="dashboard-report-status" role="status"></p>
+          <div class="dashboard-stats">
+            <article class="dashboard-stat">
+              <h3>Estimated royalties</h3>
+              <p class="dashboard-stat-value" id="stat-royalties">—</p>
+              <p class="dashboard-stat-note">Reported currencies · Estimated</p>
+            </article>
+            <article class="dashboard-stat">
+              <h3>Books sold</h3>
+              <p class="dashboard-stat-value" id="stat-units">—</p>
+              <p class="dashboard-stat-note">Paid eBooks and net print units</p>
+            </article>
+            <article class="dashboard-stat">
+              <h3>KENP pages read</h3>
+              <p class="dashboard-stat-value" id="stat-pages">—</p>
+              <p class="dashboard-stat-note">Reported KENP</p>
+            </article>
+            <article class="dashboard-stat">
+              <h3>Direct sales</h3>
+              <p class="dashboard-stat-value" id="stat-direct">—</p>
+              <p class="dashboard-stat-note">NZD · All recorded offline sales</p>
+            </article>
+          </div>
+        </section>
+
+        <div class="dashboard-panels">
+          <section class="dashboard-content dashboard-performance">
+            <h2>Sales performance</h2>
+            <p class="dashboard-panel-subtitle">Orders and royalties over time</p>
+            <div id="report-performance" class="dashboard-empty dashboard-chart-empty">
+              <strong>No report data imported</strong>
+              <p>Sales trends will appear once KDP reports are available.</p>
+            </div>
+          </section>
+          <section class="dashboard-content">
+            <h2>Top-performing books</h2>
+            <p class="dashboard-panel-subtitle">Compare titles by sales and royalties.</p>
+            <div class="dashboard-empty"><p>Awaiting KDP reports</p></div>
+          </section>
+          <section class="dashboard-content">
+            <h2>Upcoming releases</h2>
+            <p class="dashboard-panel-subtitle">Keep track of your publishing schedule.</p>
+            <div id="dashboard-releases" class="dashboard-empty"><p>Loading release schedule…</p></div>
+          </section>
+          <section class="dashboard-content">
+            <h2>Recent activity</h2>
+            <p class="dashboard-panel-subtitle">Updates from your publishing business.</p>
+            <div class="dashboard-empty"><p>Activity tracking not connected</p></div>
+          </section>
+        </div>
+        </div>
+        <section id="bookshelf-view" hidden aria-labelledby="bookshelf-title">
+          <div class="dashboard-section-heading"><h2 id="bookshelf-title">Your catalogue</h2><span id="bookshelf-count"></span><button class="portal-action" id="add-book" type="button">Add book</button></div>
+          <div class="bookshelf-controls">
+            <label>Search books <input id="bookshelf-search" type="search" placeholder="Title, author or series"></label>
+            <label>Website visibility <select id="bookshelf-filter"><option value="all">All books</option><option value="published">Visible</option><option value="hidden">Hidden</option><option value="featured">Featured</option></select></label>
+          </div>
+          <p id="bookshelf-status" role="status"></p>
+          <div id="bookshelf-grid" class="bookshelf-grid"></div>
+        </section>
+        <section id="releases-view" hidden aria-labelledby="releases-title">
+          <div class="dashboard-section-heading"><h2 id="releases-title">Release schedule</h2><button class="portal-action" id="add-release" type="button">Plan release</button></div>
+          <p class="dashboard-panel-subtitle">Future release dates and undated hidden titles. Website visibility is managed separately.</p>
+          <p id="releases-status" role="status"></p>
+          <div id="releases-grid" class="bookshelf-grid"></div>
+        </section>
+        <section id="settings-view" hidden></section>
+        <section id="business-view" hidden></section>
+        <section id="finance-view" hidden></section>
+        <section id="analytics-view" hidden></section>
+        <section id="imports-view" hidden aria-labelledby="imports-title">
+          <h2 id="imports-title">Import KDP reports</h2>
+          <p>Choose an original royalties estimator XLSX export. Reports are archived separately; overlapping reports are not added together.</p>
+          <div class="dashboard-content">
+            <label>Report file <input type="file" id="kdp-file" accept=".xlsx"></label>
+            <p id="kdp-status" role="status"></p>
+            <div id="kdp-preview"></div>
+            <button class="portal-action" id="kdp-save" disabled>Confirm import</button>
+          </div>
+          <section class="dashboard-content"><h2>Import history</h2><div id="kdp-history"></div></section>
+        </section>
+      </main>
+      <dialog id="book-editor" class="book-editor" aria-labelledby="editor-title" aria-describedby="editor-description">
+        <form id="book-form">
+          <h2 id="editor-title">Edit book</h2>
+          <p id="editor-description" class="dashboard-panel-subtitle">Changes affect your website catalogue, not Amazon KDP.</p>
+          <div class="editor-fields">
+            <label>Title<input name="title" type="text" required  ></label>
+            <label>Pen name<input name="author" type="text" required  ></label>
+            <label>Website slug<input name="slug" type="text" required  pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+            <label>Genre<input name="genre" type="text"   ></label>
+            <label>Series (blank for standalone)<input name="series" type="text"   ></label>
+            <label>Series number<input name="seriesNumber" type="number"  min="1" step="1" ></label>
+            <label>ASIN<input name="asin" type="text"   ></label>
+            <label>Amazon purchase URL<input name="amazonUrl" type="url"   ></label>
+            <label>Cover path or HTTPS URL<input name="coverUrl" type="text"   ></label>
+            <label>Release date<input name="releaseDate" type="date"   ></label>
+            <label class="editor-wide">Blurb<textarea name="description" rows="8"></textarea></label>
+            <label class="editor-check"><input type="checkbox" name="published"> Visible on public website</label>
+            <label class="editor-check"><input type="checkbox" name="featured"> Featured book</label>
+          </div>
+          <p id="editor-status" role="status"></p>
+          <div class="editor-actions"><button type="button" id="cancel-book">Cancel</button><button class="portal-action" type="submit" id="save-book">Save changes</button></div>
+        </form>
+      </dialog>
+    </div>
+
+    <script type="module" src="../src/js/portal.js"></script>
+  </body>
+</html>
