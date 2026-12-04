@@ -154,10 +154,10 @@
           <section class="dashboard-content"><h3>Import history</h3><div id="kdp-history"></div></section>
         </section>
       </main>
-      <dialog id="book-editor" class="book-editor">
+      <dialog id="book-editor" class="book-editor" aria-labelledby="editor-title" aria-describedby="editor-description">
         <form id="book-form">
           <h2 id="editor-title">Edit book</h2>
-          <p class="dashboard-panel-subtitle">Changes affect your website catalogue, not Amazon KDP.</p>
+          <p id="editor-description" class="dashboard-panel-subtitle">Changes affect your website catalogue, not Amazon KDP.</p>
           <div class="editor-fields">
             <label>Title<input name="title" type="text" required  ></label>
             <label>Pen name<input name="author" type="text" required  ></label>
