@@ -1,4 +1,4 @@
-import { auth } from "./firebase.js";
+import { auth, db } from "./firebase.js";
 
 import {
     GoogleAuthProvider,
@@ -6,6 +6,8 @@ import {
     signOut,
     onAuthStateChanged,
 } from "firebase/auth";
+
+import { doc, getDoc } from "firebase/firestore";
 
 const provider = new GoogleAuthProvider();
 
@@ -25,4 +27,16 @@ export async function logout() {
 
 export function watchAuthState(callback) {
     return onAuthStateChanged(auth, callback);
+}
+
+export async function isAdmin(user) {
+    if (!user) {
+        return false;
+    }
+
+    const adminRef = doc(db, "admins", user.uid);
+    const adminSnapshot = await getDoc(adminRef);
+
+    return adminSnapshot.exists()
+        && adminSnapshot.data().active === true;
 }
