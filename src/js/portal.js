@@ -39,3 +39,16 @@ watchAuthState(async (user) => {
         authStatus.textContent = "Unable to verify administration access."
     }
 });
+
+logoutButton.addEventlistener("click", async () => {
+    logoutButton.disabled = true;
+
+    try {
+        await logout();
+        window.location.replace("./login.html");
+    } catch (error) {
+        console.error("Logout error:", error);
+        logoutButton.disabled = false;
+        alert("Haha! You can't log out. Just kidding, something went wrong. Please try again.");
+    }
+});
