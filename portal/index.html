@@ -69,28 +69,28 @@
         <div id="dashboard-view">
         <section class="dashboard-overview" aria-labelledby="overview-title">
           <div class="dashboard-section-heading">
-            <h3 id="overview-title">Publishing overview</h3>
+            <h2 id="overview-title">Publishing overview</h2>
             <span class="dashboard-data-note" id="report-note">Awaiting data</span>
           </div>
           <label>Reporting snapshot <select id="dashboard-report" disabled><option>Loading reports...</option></select></label><p id="dashboard-report-status" role="status"></p>
           <div class="dashboard-stats">
             <article class="dashboard-stat">
-              <h4>Estimated royalties</h4>
+              <h3>Estimated royalties</h3>
               <p class="dashboard-stat-value" id="stat-royalties">—</p>
               <p class="dashboard-stat-note">Reported currencies · Estimated</p>
             </article>
             <article class="dashboard-stat">
-              <h4>Books sold</h4>
+              <h3>Books sold</h3>
               <p class="dashboard-stat-value" id="stat-units">—</p>
               <p class="dashboard-stat-note">Paid eBooks and net print units</p>
             </article>
             <article class="dashboard-stat">
-              <h4>KENP pages read</h4>
+              <h3>KENP pages read</h3>
               <p class="dashboard-stat-value" id="stat-pages">—</p>
               <p class="dashboard-stat-note">Reported KENP</p>
             </article>
             <article class="dashboard-stat">
-              <h4>Direct sales</h4>
+              <h3>Direct sales</h3>
               <p class="dashboard-stat-value" id="stat-direct">—</p>
               <p class="dashboard-stat-note">NZD · All recorded offline sales</p>
             </article>
@@ -99,7 +99,7 @@
 
         <div class="dashboard-panels">
           <section class="dashboard-content dashboard-performance">
-            <h3>Sales performance</h3>
+            <h2>Sales performance</h2>
             <p class="dashboard-panel-subtitle">Orders and royalties over time</p>
             <div id="report-performance" class="dashboard-empty dashboard-chart-empty">
               <strong>No report data imported</strong>
@@ -107,24 +107,24 @@
             </div>
           </section>
           <section class="dashboard-content">
-            <h3>Top-performing books</h3>
+            <h2>Top-performing books</h2>
             <p class="dashboard-panel-subtitle">Compare titles by sales and royalties.</p>
             <div class="dashboard-empty"><p>Awaiting KDP reports</p></div>
           </section>
           <section class="dashboard-content">
-            <h3>Upcoming releases</h3>
+            <h2>Upcoming releases</h2>
             <p class="dashboard-panel-subtitle">Keep track of your publishing schedule.</p>
             <div id="dashboard-releases" class="dashboard-empty"><p>Loading release schedule…</p></div>
           </section>
           <section class="dashboard-content">
-            <h3>Recent activity</h3>
+            <h2>Recent activity</h2>
             <p class="dashboard-panel-subtitle">Updates from your publishing business.</p>
             <div class="dashboard-empty"><p>Activity tracking not connected</p></div>
           </section>
         </div>
         </div>
         <section id="bookshelf-view" hidden aria-labelledby="bookshelf-title">
-          <div class="dashboard-section-heading"><h3 id="bookshelf-title">Your catalogue</h3><span id="bookshelf-count"></span><button class="portal-action" id="add-book" type="button">Add book</button></div>
+          <div class="dashboard-section-heading"><h3 id="bookshelf-title">Your catalogue</h2><span id="bookshelf-count"></span><button class="portal-action" id="add-book" type="button">Add book</button></div>
           <div class="bookshelf-controls">
             <label>Search books <input id="bookshelf-search" type="search" placeholder="Title, author or series"></label>
             <label>Website visibility <select id="bookshelf-filter"><option value="all">All books</option><option value="published">Visible</option><option value="hidden">Hidden</option><option value="featured">Featured</option></select></label>
@@ -133,7 +133,7 @@
           <div id="bookshelf-grid" class="bookshelf-grid"></div>
         </section>
         <section id="releases-view" hidden>
-          <div class="dashboard-section-heading"><h3>Release schedule</h3><button class="portal-action" id="add-release" type="button">Plan release</button></div>
+          <div class="dashboard-section-heading"><h2>Release schedule</h2><button class="portal-action" id="add-release" type="button">Plan release</button></div>
           <p class="dashboard-panel-subtitle">Future release dates and undated hidden titles. Website visibility is managed separately.</p>
           <p id="releases-status" role="status"></p>
           <div id="releases-grid" class="bookshelf-grid"></div>
@@ -143,7 +143,7 @@
         <section id="finance-view" hidden></section>
         <section id="analytics-view" hidden></section>
         <section id="imports-view" hidden>
-          <h3>Import KDP reports</h3>
+          <h2>Import KDP reports</h2>
           <p>Choose an original royalties estimator XLSX export. Reports are archived separately; overlapping reports are not added together.</p>
           <div class="dashboard-content">
             <label>Report file <input type="file" id="kdp-file" accept=".xlsx"></label>
@@ -151,7 +151,7 @@
             <div id="kdp-preview"></div>
             <button class="portal-action" id="kdp-save" disabled>Confirm import</button>
           </div>
-          <section class="dashboard-content"><h3>Import history</h3><div id="kdp-history"></div></section>
+          <section class="dashboard-content"><h2>Import history</h2><div id="kdp-history"></div></section>
         </section>
       </main>
       <dialog id="book-editor" class="book-editor" aria-labelledby="editor-title" aria-describedby="editor-description">
