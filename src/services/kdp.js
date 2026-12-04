@@ -55,3 +55,40 @@ export async function getImportHistory(){
     const snapshot = await getDocs(collection(db,"kdpImports"));
     return snapshot.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.importedAt?.seconds||0)-(a.importedAt?.seconds||0));
 }
+
+export async function getDashboardReports() {
+    return getImportHistory();
+}
+
+export async function getReportSummary(id) {
+    const { getDocFromServer } = await import("firebase/firestore");
+    const snapshot = await getDocFromServer(doc(db,"kdpReports",id));
+    if (!snapshot.exists()) throw new Error("Report data is missing.");
+    const sheet = JSON.parse(snapshot.data().payload).Summary;
+    const index = name => {
+        const i = sheet.headers.indexOf(name);
+        if (i < 0) throw new Error("Missing summary column: " + name);
+        return i;
+    };
+    const currencies = sheet.headers.filter(h => /^Royalty \([A-Z]{3}\)$/.test(h));
+    if (!currencies.length) throw new Error("No royalty currency columns.");
+    const number = (row,name) => {
+        const value = row.values[index(name)];
+        if (typeof value !== "number" || !Number.isFinite(value)) throw new Error("Invalid summary value: " + name);
+        return value;
+    };
+    const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const seen = new Set();
+    return sheet.rows.map(row => {
+        const label = row.values[index("Date")];
+        const match = /^([A-Za-z]+) (\d{4})$/.exec(label);
+        if (!match || !months.includes(match[1]) || seen.has(label)) throw new Error("Unexpected or duplicate summary period.");
+        seen.add(label);
+        return {
+            label, key: match[2]+"-"+String(months.indexOf(match[1])+1).padStart(2,"0"),
+            units: ["Paid Units Sold (eBook)","Net Units Sold (Paperback)","Net Units Sold (Hardcover)"].reduce((n,h)=>n+number(row,h),0),
+            pages: number(row,"Kindle Edition Normalized Page (KENP) Read"),
+            royalties: Object.fromEntries(currencies.map(h=>[h.slice(9,-1),number(row,h)]))
+        };
+    }).sort((a,b)=>a.key.localeCompare(b.key));
+}
