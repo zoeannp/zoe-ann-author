@@ -11,7 +11,7 @@ function integer(v){const n=Number(v);if(!v||!Number.isSafeInteger(n)||n<0||n>10
 function input(f,label,type="text"){const l=el("label",label,f);const i=el("input",null,l);i.type=type;i.required=true;return i;}
 function select(f,label,options){const l=el("label",label,f);const s=el("select",null,l);s.required=true;for(const [id,name] of options){const o=el("option",name,s);o.value=id;}return s;}
 async function list(name){const s=await getDocsFromServer(col(name));return s.docs.map(d=>({...d.data(),id:d.id}));}
-function table(root,headers,rows){const t=el("table",null,root);t.className="report-summary-table";const h=t.createTHead().insertRow();for(const v of headers)el("th",v,h);for(const row of rows){const r=t.insertRow();for(const v of row)el("td",String(v??""),r);}}
+function table(root,headers,rows){const t=el("table",null,root);t.className="report-summary-table";const h=t.createTHead().insertRow();for(const v of headers){const th=el("th",v,h);th.scope="col";}for(const row of rows){const r=t.insertRow();for(const v of row)el("td",String(v??""),r);}}
 export async function directTotal(){return (await list("orders")).reduce((n,r)=>n+r.totalCents-(r.refundCents??0),0);}
 export async function showBusiness(view,active){
  clearBusiness();const token=generation,valid=()=>active()&&token===generation;
