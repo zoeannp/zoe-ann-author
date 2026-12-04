@@ -137,7 +137,7 @@
     margin-bottom: 24px;
 }
 
-.portal-brand h1 {
+.portal-brand-name {
     font-size: 1.8rem;
 }
 
@@ -210,7 +210,7 @@
     border-bottom: 1px solid var(--color-border);
 }
 
-.portal-header h2 {
+.portal-header h1 {
     font-size: 2.2rem;
     color: var(--color-primary);
     margin-bottom: 8px;
@@ -236,7 +236,7 @@
         padding: 20px;
     }
 
-    .portal-header h2 {
+    .portal-header h1 {
         font-size: 1.8rem;
     }
 }
@@ -465,3 +465,71 @@
 .analytics-bar-row { display:grid; grid-template-columns:minmax(100px, 1fr) minmax(80px,3fr) minmax(45px,auto); gap:12px; align-items:center; padding:8px 0; font-size:.9rem; }
 .analytics-track { height:18px; border-radius:4px; background:#e5ded5; overflow:hidden; }
 .analytics-bar { height:100%; background:var(--color-primary); border-radius:4px; }
+
+
+/* Accessibility sweep */
+.skip-link {
+    position: fixed;
+    z-index: 1000;
+    top: 12px;
+    left: 16px;
+    transform: translateY(-180%);
+    padding: 10px 14px;
+    background: var(--color-white);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid #f2c66d;
+    outline-offset: 3px;
+}
+
+.portal-main :where(a, button, input, select, textarea, summary):focus-visible,
+.portal-login :where(a, button, input, select, textarea, summary):focus-visible {
+    outline-color: #1d5f74;
+}
+
+.portal-brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.portal-action,
+.portal-logout,
+.google-login-btn,
+#cancel-book {
+    min-height: 44px;
+}
+
+.editor-check input,
+input[type="checkbox"],
+input[type="radio"] {
+    min-width: 20px;
+    min-height: 20px;
+    accent-color: var(--color-primary);
+}
+
+.report-summary-table caption {
+    text-align: left;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
