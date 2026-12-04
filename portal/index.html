@@ -19,14 +19,14 @@
         <nav class="portal-nav" aria-label="Portal navigation">
           <div class="nav-group">
             <h2>Overview</h2>
-            <a href="./index.html" class="active" aria-current="page">
+            <a href="#dashboard" id="dashboard-nav" class="active" aria-current="page">
               Dashboard
             </a>
           </div>
 
           <div class="nav-group">
             <h2>Publishing</h2>
-            <span>Bookshelf</span>
+            <a href="#bookshelf" id="bookshelf-nav">Bookshelf</a>
             <span>Upcoming Releases</span>
             <span>Inventory</span>
           </div>
@@ -64,6 +64,7 @@
           <p id="welcome-message"></p>
         </header>
 
+        <div id="dashboard-view">
         <section class="dashboard-overview" aria-labelledby="overview-title">
           <div class="dashboard-section-heading">
             <h3 id="overview-title">Publishing overview</h3>
@@ -118,6 +119,16 @@
             <div class="dashboard-empty"><p>Activity tracking not connected</p></div>
           </section>
         </div>
+        </div>
+        <section id="bookshelf-view" hidden aria-labelledby="bookshelf-title">
+          <div class="dashboard-section-heading"><h3 id="bookshelf-title">Your catalogue</h3><span id="bookshelf-count"></span></div>
+          <div class="bookshelf-controls">
+            <label>Search books <input id="bookshelf-search" type="search" placeholder="Title, author or series"></label>
+            <label>Website visibility <select id="bookshelf-filter"><option value="all">All books</option><option value="published">Visible</option><option value="hidden">Hidden</option><option value="featured">Featured</option></select></label>
+          </div>
+          <p id="bookshelf-status" role="status"></p>
+          <div id="bookshelf-grid" class="bookshelf-grid"></div>
+        </section>
       </div>
     </main>
 
