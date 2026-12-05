@@ -18,6 +18,37 @@ const authStatus = document.getElementById("auth-status");
 const portalContent = document.getElementById("portal-content");
 const welcomeMessage = document.getElementById("welcome-message");
 const logoutButton = document.getElementById("logout-button");
+const portalMenuToggle = document.getElementById("portal-menu-toggle");
+const portalSidebar = document.getElementById("portal-sidebar");
+const portalMenuBackdrop = document.getElementById("portal-menu-backdrop");
+const mobileMenuQuery = window.matchMedia("(max-width: 768px)");
+
+function setPortalMenu(open) {
+    const shouldOpen = mobileMenuQuery.matches && open;
+    portalSidebar.classList.toggle("is-open", shouldOpen);
+    portalMenuToggle.setAttribute("aria-expanded", String(shouldOpen));
+    portalMenuBackdrop.hidden = !shouldOpen;
+    document.body.classList.toggle("portal-menu-open", shouldOpen);
+}
+
+portalMenuToggle.addEventListener("click", () => {
+    setPortalMenu(portalMenuToggle.getAttribute("aria-expanded") !== "true");
+});
+
+portalMenuBackdrop.addEventListener("click", () => setPortalMenu(false));
+
+portalSidebar.querySelector(".portal-nav").addEventListener("click", event => {
+    if (event.target.closest("a")) setPortalMenu(false);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && portalMenuToggle.getAttribute("aria-expanded") === "true") {
+        setPortalMenu(false);
+        portalMenuToggle.focus();
+    }
+});
+
+mobileMenuQuery.addEventListener("change", () => setPortalMenu(false));
 
 let authorised = false;
 let catalogue = [];
@@ -248,6 +279,7 @@ function renderReleases() {
 }
 async function showView() {
     if (!authorised) return;
+    setPortalMenu(false);
     const view = ["#bookshelf","#releases","#imports","#sales","#pages","#royalties","#payments","#statements","#inventory","#orders","#expenses","#customers","#website-settings","#account-settings"].includes(location.hash) ? location.hash.slice(1) : "dashboard";
     const settings = ["website-settings","account-settings"].includes(view);
     clearSettings();
