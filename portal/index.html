@@ -11,7 +11,12 @@
 
     <div id="portal-content" class="portal-layout" hidden>
       <a class="skip-link" href="#main-content">Skip to main content</a>
-      <aside class="portal-sidebar" aria-label="Portal sidebar">
+      <button id="portal-menu-toggle" class="portal-menu-toggle" type="button" aria-controls="portal-sidebar" aria-expanded="false">
+        <span class="portal-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="portal-menu-label">Menu</span>
+      </button>
+      <div id="portal-menu-backdrop" class="portal-menu-backdrop" hidden></div>
+      <aside id="portal-sidebar" class="portal-sidebar" aria-label="Portal sidebar">
         <div class="portal-brand">
           <p class="portal-brand-name">Zoe Ann</p>
           <p>Author Portal</p>
